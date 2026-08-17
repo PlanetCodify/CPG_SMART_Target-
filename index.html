@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART Target Setting Tool: Deliverables</title>
+<meta name="description" content="The seven deliverables requested by the SMART Target Setting Tool case-study brief, answered in order: project plan, team plan, tech stack, feature prioritization, risk management, KPIs, and additional features.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FBFAF7;
+  --surface: #FFFFFF;
+  --surface-2: #F3F1EC;
+  --ink: #13110F;
+  --ink-muted: #5C574E;
+  --ink-faint: #918C80;
+  --border: #E4E0D7;
+  --border-strong: #CFC9BB;
+  --accent: #2943CA;
+  --accent-ink: #1B2E8F;
+  --accent-soft: #EBEEFB;
+  --dk-red: #5C1A1A; --dk-red-ink: #F3C9C9;
+  --dk-blue: #1A3D5C; --dk-blue-ink: #C7DCEE;
+  --dk-green: #1A4D2E; --dk-green-ink: #C3E3CF;
+  --dk-amber: #5C4A1A; --dk-amber-ink: #EBD8A8;
+  --dk-gray: #2B2B2B; --dk-gray-ink: #CFCFCF;
+  --display: "Inter Tight", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+  --shadow: 0 1px 2px rgba(19,17,15,0.04), 0 8px 24px rgba(19,17,15,0.05);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 16.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-ink); }
+h1, h2, h3 { font-weight: 500; letter-spacing: -0.01em; margin: 0 0 0.5em; }
+h1.title { font-size: clamp(38px, 6vw, 60px); line-height: 1.05; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 20px; }
+h2.section-title { font-size: 26px; margin-bottom: 8px; }
+h3 { font-size: 18px; }
+p { margin: 0 0 1em; }
+.eyebrow { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--ink-faint); margin-bottom: 10px; }
+
+/* ---- scroll progress ---- */
+#scrollbar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--accent); z-index: 500; transition: width 0.05s linear; }
+
+/* ---- topnav ---- */
+.topnav {
+  position: sticky; top: 0; z-index: 400;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 28px;
+}
+.topnav .who { font-size: 14px; }
+.topnav .who strong { font-weight: 600; }
+.topnav .who span { color: var(--ink-muted); }
+.topnav .links { display: flex; gap: 22px; align-items: center; font-size: 14px; }
+.topnav .links a { color: var(--ink-muted); text-decoration: none; }
+.topnav .links a:hover { color: var(--ink); }
+.topnav .links a.source { color: var(--accent-ink); font-weight: 600; }
+
+/* ---- layout ---- */
+.layout { display: flex; max-width: 1180px; margin: 0 auto; padding: 0 24px; gap: 48px; align-items: flex-start; }
+.railnav {
+  position: sticky; top: 68px; width: 200px; flex-shrink: 0;
+  padding: 40px 0; font-size: 13.5px;
+}
+.railnav a {
+  display: block; padding: 7px 0 7px 14px; color: var(--ink-muted); text-decoration: none;
+  border-left: 2px solid transparent;
+}
+.railnav a.active { color: var(--ink); border-left: 2px solid var(--ink); font-weight: 600; }
+main { max-width: 860px; padding: 48px 0 100px; width: 100%; }
+section { margin: 60px 0; scroll-margin-top: 90px; }
+.hero { margin: 40px 0 60px; }
+.hero .sub { font-size: 17px; color: var(--ink-muted); max-width: 640px; }
+
+/* ---- kv-list ---- */
+.kv-list { border-top: 1px solid var(--border); margin: 20px 0; }
+.kv-item { display: flex; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.kv-key { width: 160px; flex-shrink: 0; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); padding-top: 3px; }
+.kv-val { flex: 1; color: var(--ink); }
+
+/* ---- stat strip ---- */
+.stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin: 24px 0; }
+.stat-cell { padding: 20px 18px; border-right: 1px solid var(--border); }
+.stat-cell:last-child { border-right: none; }
+.stat-num { font-family: var(--mono); font-size: 26px; font-weight: 700; color: var(--accent-ink); }
+.stat-label { font-size: 12.5px; color: var(--ink-muted); margin-top: 4px; }
+
+/* ---- pullquote ---- */
+.pullquote { border-left: 3px solid var(--accent); padding: 6px 0 6px 24px; margin: 32px 0; font-size: 19px; font-weight: 500; line-height: 1.45; color: var(--ink); }
+
+/* ---- tables ---- */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 4px; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th { background: var(--surface-2); text-align: left; padding: 10px 14px; font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); border-bottom: 1px solid var(--border); white-space: normal; }
+td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; white-space: normal; }
+tr:last-child td { border-bottom: none; }
+td.mono, .p-badge { font-family: var(--mono); font-size: 12.5px; }
+.p-badge { font-weight: 700; }
+.p-badge.p0 { color: var(--dk-red); }
+.p-badge.p1 { color: var(--dk-amber); }
+.p-badge.p2 { color: var(--ink-faint); }
+.tier-tag { font-family: var(--mono); font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 3px; }
+.tier-tag.t1 { background: var(--dk-green-ink); color: var(--dk-green); }
+.tier-tag.t2 { background: var(--dk-amber-ink); color: var(--dk-amber); }
+.tier-tag.t3 { background: var(--dk-red-ink); color: var(--dk-red); }
+.tier-tag.core { background: var(--dk-blue-ink); color: var(--dk-blue); }
+
+/* ---- card list ---- */
+.card-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0; }
+.fail-card { border: 1px solid var(--border); border-radius: 4px; padding: 16px 18px; background: var(--surface); }
+.fail-card .fc-title { font-weight: 600; font-size: 14.5px; margin-bottom: 6px; }
+.fail-card .fc-body { font-size: 14px; color: var(--ink-muted); }
+.fail-card.accent-left { border-left: 3px solid var(--accent); }
+
+/* ---- buttons ---- */
+.btn { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 5px; font-size: 14px; font-weight: 600; border: 1px solid var(--accent); white-space: nowrap; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--border-strong); }
+
+footer.disclaimer { max-width: 860px; margin: 40px auto 80px; padding: 0 24px 0 0; font-size: 13px; color: var(--ink-faint); border-top: 1px solid var(--border); padding-top: 20px; }
+
+@media (max-width: 900px) {
+  .railnav { display: none; }
+  .layout { padding: 0 20px; }
+  .card-list { grid-template-columns: 1fr; }
+  .stat-strip { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<div id="scrollbar"></div>
+
+<nav class="topnav">
+  <div class="who"><strong>SMART Target Setting Tool</strong> <span>· Deliverables</span></div>
+  <div class="links">
+    <a href="prd.html">Full PRD ↗</a>
+    <a class="source" href="06_prototype.html" target="_blank" rel="noopener">Open Console ↗</a>
+  </div>
+</nav>
+
+<div class="layout">
+  <nav class="railnav" id="railnav">
+    <a href="#project-plan">1. Project Plan</a>
+    <a href="#team">2. Team &amp; Resources</a>
+    <a href="#tech-stack">3. Tech Stack</a>
+    <a href="#features">4. Feature Breakdown</a>
+    <a href="#risks">5. Risk Management</a>
+    <a href="#kpis">6. KPIs</a>
+    <a href="#more-features">7. More Features</a>
+  </nav>
+
+  <main>
+
+    <div class="hero" id="overview">
+      <div class="eyebrow">CPG Giant (Illustrative) · Sales Operations</div>
+      <h1 class="title">Deliverables</h1>
+      <p class="sub">The seven deliverables the case-study brief asked for, answered in the order it asked for them, for the SMART Target Setting Tool: a governance system that auto-cascades sales targets across a six-level CPG hierarchy with threshold and skip-level approval.</p>
+    </div>
+
+    <section id="project-plan">
+      <div class="eyebrow">1</div>
+      <h2 class="section-title">Project Plan &amp; Timeline</h2>
+      <p>High-level release phases, calendar-anchored dates, the milestones that gate each transition, the dependency chain underneath the durations, and the one scheduling constraint that behaves nothing like the rest of the plan. Dates below are illustrative, anchored to a September start; the actual dates should shift to align with the real quarterly target-setting calendar so the pilot and national go-live both land at the start of a live cycle, not mid-quarter.</p>
+
+      <h3 style="margin-top:8px;">Phases</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Phase</th><th>Window</th><th>Duration</th><th>Key Milestones</th></tr></thead>
+          <tbody>
+            <tr><td>Discovery &amp; Requirements</td><td class="mono">Sep 1 – Sep 19, 2026</td><td>3 weeks</td><td>Stakeholder interviews (incl. a DC Sales Rep); hierarchy data audit; threshold policy workshop; build-vs-buy spike; PRD sign-off</td></tr>
+            <tr><td>Design</td><td class="mono">Sep 15 – Oct 3, 2026</td><td>3 weeks, overlaps final week of Discovery</td><td>Closure-table data model; approval state machine incl. conflict-resolution rule; UX wireframes; architecture/security review sign-off</td></tr>
+            <tr><td>Development</td><td class="mono">Oct 6 – Dec 11, 2026</td><td>10 weeks (~5 sprints)</td><td>Sprint 0: auth, RBAC, audit infra, hierarchy CRUD. Sprints 1-2: cascade engine, tree UI, bulk import/export. Sprint 3: threshold approval, notifications. Sprints 4-5: skip-level approval, delegation, polish</td></tr>
+            <tr><td>UAT</td><td class="mono">Dec 15, 2026 – Jan 9, 2027</td><td>~3.5 weeks, spans holiday period</td><td>Full cycle run on shadow/real data; defect triage; go/no-go for pilot</td></tr>
+            <tr><td>Pilot Rollout</td><td class="mono">Jan 12 – Feb 6, 2027</td><td>4 weeks</td><td>One region live in parallel with the legacy process (shadow mode); accuracy validation; threshold tuning from real approval data</td></tr>
+            <tr><td>National Rollout</td><td class="mono">Feb 9 – Mar 13, 2027</td><td>5 weeks, phased by region cohort</td><td>Phased go-live timed to a real target-setting window; legacy process formally sunset per region as it goes live</td></tr>
+            <tr><td>Hypercare</td><td class="mono">Mar 16 – Apr 10, 2027</td><td>4 weeks</td><td>Elevated support coverage, daily metrics review, fast-follow fixes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:14px;color:var(--ink-muted);">Total: roughly 7.5 months to full national rollout, then into Phase 2 planning informed by real usage data.</p>
+
+      <h3 style="margin-top:32px;">Gantt view</h3>
+      <p>The duration table above hides two things a real schedule review needs: where phases genuinely overlap versus where they only look sequential, and where the gaps between phases are real float versus a rounding artifact of weekly duration estimates.</p>
+      <div class="diagram-frame">
+        <svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gantt chart of the seven project phases, September 2026 to April 2027">
+          <style>
+            .gt-grid { stroke: var(--border); stroke-width: 1; }
+            .gt-month { font-family: var(--mono); font-size: 10px; fill: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.5px; }
+            .gt-phase-lbl { font-family: 'Inter Tight', sans-serif; font-size: 12px; font-weight: 600; fill: var(--ink); }
+            .gt-bar { fill: #2943CA; rx: 4; }
+            .gt-bar-hyper { fill: #7C8AE0; rx: 4; }
+            .gt-diamond { fill: #C99A3A; stroke: #5C4A1A; stroke-width: 1; }
+            .gt-gate-lbl { font-family: var(--mono); font-size: 8px; fill: var(--ink-muted); }
+          </style>
+          <line class="gt-grid" x1="150" y1="40" x2="150" y2="292"/>
+          <line class="gt-grid" x1="235" y1="40" x2="235" y2="292"/>
+          <line class="gt-grid" x1="320" y1="40" x2="320" y2="292"/>
+          <line class="gt-grid" x1="405" y1="40" x2="405" y2="292"/>
+          <line class="gt-grid" x1="490" y1="40" x2="490" y2="292"/>
+          <line class="gt-grid" x1="575" y1="40" x2="575" y2="292"/>
+          <line class="gt-grid" x1="660" y1="40" x2="660" y2="292"/>
+          <line class="gt-grid" x1="745" y1="40" x2="745" y2="292"/>
+          <line class="gt-grid" x1="830" y1="40" x2="830" y2="292"/>
+          <line class="gt-grid" x1="150" y1="292" x2="830" y2="292"/>
+          <text x="155" y="30" class="gt-month">Sep '26</text>
+          <text x="240" y="30" class="gt-month">Oct</text>
+          <text x="325" y="30" class="gt-month">Nov</text>
+          <text x="410" y="30" class="gt-month">Dec</text>
+          <text x="495" y="30" class="gt-month">Jan '27</text>
+          <text x="580" y="30" class="gt-month">Feb</text>
+          <text x="665" y="30" class="gt-month">Mar</text>
+          <text x="750" y="30" class="gt-month">Apr</text>
+
+          <text x="10" y="69" class="gt-phase-lbl">Discovery</text>
+          <rect class="gt-bar" x="150" y="54" width="54" height="22"/>
+
+          <text x="10" y="103" class="gt-phase-lbl">Design</text>
+          <rect class="gt-bar" x="192" y="88" width="51" height="22"/>
+
+          <text x="10" y="137" class="gt-phase-lbl">Development</text>
+          <rect class="gt-bar" x="251" y="122" width="184" height="22"/>
+
+          <text x="10" y="171" class="gt-phase-lbl">UAT</text>
+          <rect class="gt-bar" x="446" y="156" width="69" height="22"/>
+
+          <text x="10" y="205" class="gt-phase-lbl">Pilot</text>
+          <rect class="gt-bar" x="523" y="190" width="70" height="22"/>
+
+          <text x="10" y="239" class="gt-phase-lbl">National</text>
+          <rect class="gt-bar" x="602" y="224" width="94" height="22"/>
+
+          <text x="10" y="273" class="gt-phase-lbl">Hypercare</text>
+          <rect class="gt-bar-hyper" x="704" y="258" width="69" height="22"/>
+
+          <polygon class="gt-diamond" points="204,58 211,65 204,72 197,65"/>
+          <text x="200" y="48" class="gt-gate-lbl">PRD sign-off</text>
+          <polygon class="gt-diamond" points="243,92 250,99 243,106 236,99"/>
+          <text x="220" y="115" class="gt-gate-lbl">Arch. sign-off</text>
+          <polygon class="gt-diamond" points="435,126 442,133 435,140 428,133"/>
+          <text x="400" y="150" class="gt-gate-lbl">Code complete</text>
+          <polygon class="gt-diamond" points="515,160 522,167 515,174 508,167"/>
+          <text x="475" y="184" class="gt-gate-lbl">Pilot go/no-go</text>
+          <polygon class="gt-diamond" points="593,194 600,201 593,208 586,201"/>
+          <text x="545" y="218" class="gt-gate-lbl">Pilot→Ntl go/no-go</text>
+          <polygon class="gt-diamond" points="696,228 703,235 696,242 689,235"/>
+          <text x="665" y="252" class="gt-gate-lbl">Legacy sunset</text>
+          <polygon class="gt-diamond" points="773,262 780,269 773,276 766,269"/>
+          <text x="748" y="286" class="gt-gate-lbl">Hypercare exit</text>
+        </svg>
+        <div class="diagram-legend">
+          <div class="dl-item"><span class="dl-sw" style="background:#2943CA;"></span>Build &amp; rollout phase</div>
+          <div class="dl-item"><span class="dl-sw" style="background:#7C8AE0;"></span>Hypercare (support posture, not a build phase)</div>
+          <div class="dl-item"><span class="dl-sw" style="background:#C99A3A;border:1px solid #5C4A1A;"></span>Decision gate / milestone</div>
+        </div>
+        <div class="diagram-caption">Only one overlap is real: Design starts ~4 days before Discovery formally closes, a deliberate fast-track once the hierarchy audit and threshold workshop are substantially done, not a scheduling error. Every other transition (Design→Development, Development→UAT, UAT→Pilot, Pilot→National, National→Hypercare) carries only 3-4 calendar days of gap, essentially a weekend, not real float. See the dependency map below for what that means for schedule risk.</div>
+      </div>
+
+      <h3 style="margin-top:32px;">Milestones &amp; decision gates</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Gate</th><th>Target Date</th><th>Decision Owner</th><th>Gate Criteria</th></tr></thead>
+          <tbody>
+            <tr><td>PRD &amp; scope sign-off</td><td>Sep 19, 2026</td><td>PM</td><td>Discovery findings incorporated; build-vs-buy spike complete and documented</td></tr>
+            <tr><td>Architecture &amp; security sign-off</td><td>Oct 3, 2026</td><td>Solution Architect (R), IT Ops (A)</td><td>Closure-table data model, approval state machine, and conflict-resolution rule reviewed by the full engineering team</td></tr>
+            <tr><td>Code complete / UAT entry</td><td>Dec 11, 2026</td><td>Engineering Manager</td><td>All 16 functional requirements implemented; unit and integration tests passing</td></tr>
+            <tr><td>Pilot go/no-go</td><td>Jan 9, 2027</td><td>PM (A), Eng Manager (R)</td><td>Full cycle run clean on shadow/real data; defect backlog triaged to zero P0/P1</td></tr>
+            <tr><td>Pilot → National go/no-go</td><td>Feb 6, 2027</td><td>PM + Compliance (dual A)</td><td>SLA breach rate and audit-completeness KRs met; Sales Director and Compliance sign-off both independently required</td></tr>
+            <tr><td>Legacy process sunset (final cohort)</td><td>Mar 13, 2027</td><td>Sales Director</td><td>Explicit per-region communication as each cohort goes live, not a quiet fade-out</td></tr>
+            <tr><td>Hypercare exit</td><td>Apr 10, 2027</td><td>PM</td><td>Week 4 retro complete; first improvement shipped from real national-scale data, not pilot-scale guesses</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13.5px;color:var(--ink-muted);">Decision owners here match the RACI matrix in <a href="#team">Team &amp; Resource Plan</a>, the same person is accountable for a gate whether you're reading the timeline or the resourcing plan.</p>
+
+      <h3 style="margin-top:32px;">Dependency map</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>This phase...</th><th>...can't meaningfully start until</th><th>Dependency type</th><th>Float before it must start</th></tr></thead>
+          <tbody>
+            <tr><td>Design</td><td>Discovery's hierarchy audit and threshold workshop are substantially complete</td><td>Start-to-Start, fast-tracked</td><td>~4 days of real overlap, the only genuine slack in the whole chain</td></tr>
+            <tr><td>Development</td><td>Design's architecture &amp; security sign-off</td><td>Finish-to-Start</td><td>~3 calendar days, effectively none</td></tr>
+            <tr><td>UAT</td><td>Development's code-complete milestone</td><td>Finish-to-Start</td><td>~4 calendar days, effectively none</td></tr>
+            <tr><td>Pilot</td><td>UAT go/no-go, <strong>and</strong> the start of a live quarterly target-setting cycle</td><td>Finish-to-Start + external calendar constraint</td><td>~3 days against UAT, but see the cycle-alignment risk below, that's not the binding constraint</td></tr>
+            <tr><td>National Rollout</td><td>Pilot → National go/no-go decision</td><td>Finish-to-Start</td><td>~3 calendar days</td></tr>
+            <tr><td>Hypercare</td><td>National Rollout's final cohort going live</td><td>Start-to-Start, overlaps</td><td>Begins as the last cohort completes, not after</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:32px;">Schedule risk</h3>
+      <div class="card-list">
+        <div class="fail-card accent-left">
+          <div class="fc-title">Cycle-alignment risk: the one dependency that isn't linear</div>
+          <div class="fc-body">Pilot and National Rollout are deliberately timed to start at the beginning of a real quarterly target-setting cycle, not mid-quarter, so the first live test is real data. That makes this constraint behave nothing like the rest of the plan: every other transition above absorbs a few days of slip for free. A slip here doesn't. If Discovery through UAT run two weeks late and miss the intended cycle boundary, Pilot doesn't start two weeks late, it may not be able to start until the <em>next</em> quarterly cycle opens, a delay of up to ~13 weeks, not two. This is the single largest schedule exposure in the plan, and a duration-only view never shows it.</div>
+        </div>
+        <div class="fail-card accent-left">
+          <div class="fc-title">Zero float from Design sign-off through UAT entry</div>
+          <div class="fc-body">Design→Development and Development→UAT each carry only 3-4 calendar days of gap, a weekend, not real buffer. The Solution Architect's architecture sign-off is the tightest link in that chain, which is also why that role is flagged as a bus-factor risk in <a href="#team">Team &amp; Resource Plan</a>, a schedule risk and a staffing risk pointing at the same person is worth surfacing together, not in two disconnected documents.</div>
+        </div>
+        <div class="fail-card">
+          <div class="fc-title">UAT's holiday-period compression is already priced in</div>
+          <div class="fc-body">UAT runs mid-December through early January by construction, it directly follows a 10-week Development phase starting in October. The <a href="#team">capacity buffer table</a> already applies its highest contingency, +20%, specifically to this phase for that reason, rather than treating the holiday slowdown as a surprise when it happens.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="eyebrow">2</div>
+      <h2 class="section-title">Team &amp; Resource Plan</h2>
+      <p>Suggested roles, how the team ramps and de-ramps across the 7.5-month plan, where the schedule carries contingency, who's accountable for the decisions that actually gate progress, and where the single points of failure are. <span style="color:var(--ink-faint);">(Illustrative sizing, not a real headcount commitment.)</span></p>
+
+      <h3 style="margin-top:8px;">Roles</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Role</th><th>Peak FTE</th><th>Notes</th><th>Bus factor</th></tr></thead>
+          <tbody>
+            <tr><td>Product Manager (DRI)</td><td>1.0</td><td>Owns scope, stakeholder alignment, this plan</td><td><span class="tier-tag t2">1</span></td></tr>
+            <tr><td>Solution Architect</td><td>1.0</td><td>Hierarchy data model, workflow engine design, integration architecture</td><td><span class="tier-tag t3">1</span></td></tr>
+            <tr><td>Engineering Manager / Tech Lead</td><td>1.0</td><td>Delivery ownership through Development and UAT</td><td><span class="tier-tag t3">1</span></td></tr>
+            <tr><td>Backend Engineers</td><td>2-3</td><td>Cascade/approval engine, integrations</td><td><span class="tier-tag">2-3</span></td></tr>
+            <tr><td>Frontend Engineers</td><td>2</td><td>Hierarchy tree UI, approval inbox, admin console</td><td><span class="tier-tag">2</span></td></tr>
+            <tr><td>QA / Test Engineer</td><td>1-2</td><td>Cascade math has real edge cases, needs dedicated test automation, not just manual click-through</td><td><span class="tier-tag t2">1-2</span></td></tr>
+            <tr><td>Product/UX Designer</td><td>1.0</td><td>Hierarchy visualization, approval workflows; tapers after Design</td><td><span class="tier-tag t2">1</span></td></tr>
+            <tr><td>Business Analyst / Sales Ops SME</td><td>1.0</td><td>Owns threshold policy definition, hierarchy mapping accuracy, as critical as any engineer</td><td><span class="tier-tag t3">1</span></td></tr>
+            <tr><td>DevOps / Platform Engineer</td><td>0.5-1.0</td><td>CI/CD, environments, security hardening, on-call through Hypercare</td><td><span class="tier-tag t2">1</span></td></tr>
+            <tr><td>IT Ops liaison</td><td>Fractional</td><td>LDAP/AD access, infra approvals, production support handoff</td><td><span class="tier-tag">Shared</span></td></tr>
+            <tr><td>Compliance liaison</td><td>Fractional, advisory</td><td>Threshold policy sign-off, audit trail requirements, retention policy</td><td><span class="tier-tag">Shared</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:14px;color:var(--ink-muted);">~11 FTE-equivalent at peak (Development), not a flat headcount for the full 7.5 months, see the loading chart below for how that ramps.</p>
+
+      <h3 style="margin-top:32px;">Resource loading by phase</h3>
+      <p>Staffing a project like this flat at peak headcount for its full duration is the single most common budget-padding mistake in a plan like this. The team should ramp up into Development and de-ramp through Rollout and Hypercare, not hold constant.</p>
+      <div class="diagram-frame">
+        <svg viewBox="0 0 860 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Resource loading chart, FTE by phase">
+          <style>
+            .rl-grid { stroke: var(--border); stroke-width: 1; }
+            .rl-axis-lbl { font-family: var(--mono); font-size: 10px; fill: var(--ink-faint); }
+            .rl-phase-lbl { font-family: 'Inter Tight', sans-serif; font-size: 11px; font-weight: 600; fill: var(--ink); }
+            .rl-dur-lbl { font-family: var(--mono); font-size: 9.5px; fill: var(--ink-faint); }
+            .rl-total-lbl { font-family: var(--mono); font-size: 12px; font-weight: 700; fill: var(--ink); }
+            .rl-core { fill: #2943CA; }
+            .rl-ext { fill: #C99A3A; }
+            .rl-frac { fill: #B9B2A3; }
+          </style>
+          <line class="rl-grid" x1="45" y1="300" x2="830" y2="300"/>
+          <line class="rl-grid" x1="45" y1="240" x2="830" y2="240" stroke-dasharray="2 3"/>
+          <line class="rl-grid" x1="45" y1="180" x2="830" y2="180" stroke-dasharray="2 3"/>
+          <line class="rl-grid" x1="45" y1="120" x2="830" y2="120" stroke-dasharray="2 3"/>
+          <line class="rl-grid" x1="45" y1="60" x2="830" y2="60" stroke-dasharray="2 3"/>
+          <text x="10" y="304" class="rl-axis-lbl">0</text>
+          <text x="10" y="244" class="rl-axis-lbl">3</text>
+          <text x="10" y="184" class="rl-axis-lbl">6</text>
+          <text x="10" y="124" class="rl-axis-lbl">9</text>
+          <text x="4" y="64" class="rl-axis-lbl">12</text>
+          <text x="10" y="42" class="rl-axis-lbl" style="text-transform:uppercase;letter-spacing:1px;">FTE</text>
+
+          <!-- Discovery: core 2.0, ext 1.0, frac 0.5, total 3.5 -->
+          <rect class="rl-core" x="50" y="260" width="70" height="40"/>
+          <rect class="rl-ext" x="50" y="240" width="70" height="20"/>
+          <rect class="rl-frac" x="50" y="230" width="70" height="10"/>
+          <text x="85" y="222" class="rl-total-lbl" text-anchor="middle">3.5</text>
+          <text x="85" y="316" class="rl-phase-lbl" text-anchor="middle">Discovery</text>
+          <text x="85" y="329" class="rl-dur-lbl" text-anchor="middle">3 wk</text>
+
+          <!-- Design: core 3.5, ext 1.0, frac 0.6, total 5.1 -->
+          <rect class="rl-core" x="160" y="230" width="70" height="70"/>
+          <rect class="rl-ext" x="160" y="210" width="70" height="20"/>
+          <rect class="rl-frac" x="160" y="198" width="70" height="12"/>
+          <text x="195" y="190" class="rl-total-lbl" text-anchor="middle">5.1</text>
+          <text x="195" y="316" class="rl-phase-lbl" text-anchor="middle">Design</text>
+          <text x="195" y="329" class="rl-dur-lbl" text-anchor="middle">3 wk</text>
+
+          <!-- Development: core 9.0, ext 1.5, frac 0.5, total 11.0 (peak) -->
+          <rect class="rl-core" x="270" y="120" width="70" height="180"/>
+          <rect class="rl-ext" x="270" y="90" width="70" height="30"/>
+          <rect class="rl-frac" x="270" y="80" width="70" height="10"/>
+          <text x="305" y="72" class="rl-total-lbl" text-anchor="middle">11.0</text>
+          <text x="305" y="316" class="rl-phase-lbl" text-anchor="middle">Development</text>
+          <text x="305" y="329" class="rl-dur-lbl" text-anchor="middle">10 wk</text>
+
+          <!-- UAT: core 6.5, ext 1.5, frac 1.0, total 9.0 -->
+          <rect class="rl-core" x="380" y="170" width="70" height="130"/>
+          <rect class="rl-ext" x="380" y="140" width="70" height="30"/>
+          <rect class="rl-frac" x="380" y="120" width="70" height="20"/>
+          <text x="415" y="112" class="rl-total-lbl" text-anchor="middle">9.0</text>
+          <text x="415" y="316" class="rl-phase-lbl" text-anchor="middle">UAT</text>
+          <text x="415" y="329" class="rl-dur-lbl" text-anchor="middle">3.5 wk</text>
+
+          <!-- Pilot: core 3.5, ext 1.0, frac 0.8, total 5.3 -->
+          <rect class="rl-core" x="490" y="230" width="70" height="70"/>
+          <rect class="rl-ext" x="490" y="210" width="70" height="20"/>
+          <rect class="rl-frac" x="490" y="194" width="70" height="16"/>
+          <text x="525" y="186" class="rl-total-lbl" text-anchor="middle">5.3</text>
+          <text x="525" y="316" class="rl-phase-lbl" text-anchor="middle">Pilot</text>
+          <text x="525" y="329" class="rl-dur-lbl" text-anchor="middle">4 wk</text>
+
+          <!-- National: core 3.0, ext 0.5, frac 0.7, total 4.2 -->
+          <rect class="rl-core" x="600" y="240" width="70" height="60"/>
+          <rect class="rl-ext" x="600" y="230" width="70" height="10"/>
+          <rect class="rl-frac" x="600" y="216" width="70" height="14"/>
+          <text x="635" y="208" class="rl-total-lbl" text-anchor="middle">4.2</text>
+          <text x="635" y="316" class="rl-phase-lbl" text-anchor="middle">National</text>
+          <text x="635" y="329" class="rl-dur-lbl" text-anchor="middle">5 wk</text>
+
+          <!-- Hypercare: core 1.5, ext 0.5, frac 0.3, total 2.3 -->
+          <rect class="rl-core" x="710" y="270" width="70" height="30"/>
+          <rect class="rl-ext" x="710" y="260" width="70" height="10"/>
+          <rect class="rl-frac" x="710" y="254" width="70" height="6"/>
+          <text x="745" y="246" class="rl-total-lbl" text-anchor="middle">2.3</text>
+          <text x="745" y="316" class="rl-phase-lbl" text-anchor="middle">Hypercare</text>
+          <text x="745" y="329" class="rl-dur-lbl" text-anchor="middle">4 wk</text>
+        </svg>
+        <div class="diagram-legend">
+          <div class="dl-item"><span class="dl-sw" style="background:#2943CA;"></span>Core build (PM, Architect, Eng Mgr, Backend, Frontend, QA, Designer)</div>
+          <div class="dl-item"><span class="dl-sw" style="background:#C99A3A;"></span>Extended / SME (Sales Ops SME, DevOps)</div>
+          <div class="dl-item"><span class="dl-sw" style="background:#B9B2A3;"></span>Fractional Ops &amp; Compliance</div>
+        </div>
+        <div class="diagram-caption">Peak headcount (11.0 FTE) lands in Development, not at kickoff. QA loading peaks in UAT, not Development, deliberately: cascade-math edge cases need dedicated test time after the engine exists, not just embedded QA during the build. Hypercare keeps a deliberately thin, on-call-shaped team, not a full crew, since it's a support posture, not a build phase.</div>
+      </div>
+
+      <h3 style="margin-top:32px;">Capacity &amp; schedule buffer</h3>
+      <p>Contingency sized per phase by its actual risk driver, not a flat percentage applied everywhere out of habit.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Phase</th><th>Raw effort</th><th>Buffer applied</th><th>Why this much</th><th>Buffered effort</th></tr></thead>
+          <tbody>
+            <tr><td>Discovery</td><td>~10.5 person-wk</td><td>+15%</td><td>Stakeholder interview scheduling (Sales Director, Regional Heads, Compliance) is the most common slippage point in Week 1</td><td>~12 person-wk</td></tr>
+            <tr><td>Design</td><td>~15.3 person-wk</td><td>+10%</td><td>Standard design-iteration buffer</td><td>~17 person-wk</td></tr>
+            <tr><td>Development</td><td>~110 person-wk</td><td>+15%</td><td>Cascade-math edge cases (zero-base nodes, simultaneous edits, mid-cascade org changes) are the named technical risk most likely to be underestimated</td><td>~127 person-wk</td></tr>
+            <tr><td>UAT</td><td>~31.5 person-wk</td><td>+20%</td><td>Spans the holiday period; explicitly flagged in the timeline as a slower-pace window, the buffer says the same thing in resourcing terms</td><td>~38 person-wk</td></tr>
+            <tr><td>Pilot</td><td>~21.2 person-wk</td><td>+10%</td><td>Real user behavior in a live cycle is inherently less predictable than a plan</td><td>~23 person-wk</td></tr>
+            <tr><td>National Rollout</td><td>~21 person-wk</td><td>+10%</td><td>Each region cohort gets its own readiness check; buffer covers a cohort slipping without moving the whole rollout</td><td>~23 person-wk</td></tr>
+            <tr><td>Hypercare</td><td>~9.2 person-wk</td><td>None separately costed</td><td>The phase itself functions as the buffer for early post-launch fixes</td><td>~9.2 person-wk</td></tr>
+            <tr style="font-weight:600;"><td>Total</td><td>~218.7 person-wk</td><td>~14% blended</td><td>&nbsp;</td><td>~249 person-wk</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:32px;">RACI: who's accountable for the decisions that actually gate progress</h3>
+      <p>Feature scope isn't what typically stalls a project like this, unclear decision ownership is. R = Responsible (does the work), A = Accountable (owns the outcome, one per row), C = Consulted, I = Informed.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Decision / gate</th><th>PM</th><th>Solution Architect</th><th>Eng Mgr</th><th>Sales Ops SME</th><th>IT Ops</th><th>Compliance</th><th>Sales Director</th></tr></thead>
+          <tbody>
+            <tr><td>Threshold policy (% bands)</td><td>C</td><td>I</td><td>I</td><td>R</td><td>I</td><td>A</td><td>C</td></tr>
+            <tr><td>Build-vs-buy recommendation</td><td>A</td><td>R</td><td>C</td><td>I</td><td>C</td><td>I</td><td>C</td></tr>
+            <tr><td>Architecture / security sign-off</td><td>I</td><td>R</td><td>C</td><td>I</td><td>A</td><td>I</td><td>I</td></tr>
+            <tr><td>Pilot region nomination</td><td>C</td><td>I</td><td>I</td><td>C</td><td>I</td><td>I</td><td>A</td></tr>
+            <tr><td>UAT go/no-go</td><td>A</td><td>C</td><td>R</td><td>C</td><td>C</td><td>I</td><td>I</td></tr>
+            <tr><td>Pilot → National go/no-go</td><td>R</td><td>C</td><td>C</td><td>C</td><td>I</td><td>A</td><td>A</td></tr>
+            <tr><td>Audit retention &amp; SOX-adjacent sign-off</td><td>I</td><td>I</td><td>I</td><td>I</td><td>I</td><td>A</td><td>C</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13.5px;color:var(--ink-muted);">Two decisions carry dual Accountability by design, not by drift: Pilot→National go/no-go needs both the PM (delivery readiness) and Compliance (audit-completeness gate) to independently clear it, per the launch checklist's decision gate; overlapping accountability there is intentional, everywhere else it would be a red flag.</p>
+
+      <h3 style="margin-top:32px;">Key-person / bus-factor risk</h3>
+      <div class="card-list">
+        <div class="fail-card accent-left">
+          <div class="fc-title">Solution Architect, bus factor 1</div>
+          <div class="fc-body">Sole owner of the hierarchy data model and workflow engine design from Discovery through Development. Mitigation: a dedicated design-review session with the full engineering team before Sprint 1, so the cascade architecture is documented and understood beyond one person's head, not tribal knowledge.</div>
+        </div>
+        <div class="fail-card accent-left">
+          <div class="fc-title">Business Analyst / Sales Ops SME, bus factor 1</div>
+          <div class="fc-body">Sole owner of threshold policy accuracy and hierarchy mapping, the system is only as good as the business rules fed into it. Mitigation: threshold policy is signed off as a joint artifact with Compliance, not left as this one person's meeting notes, giving a second informed party if the SME is unavailable mid-cycle.</div>
+        </div>
+        <div class="fail-card accent-left">
+          <div class="fc-title">Engineering Manager / Tech Lead, bus factor 1</div>
+          <div class="fc-body">Owns delivery continuity through Development and UAT with no named backup in this plan. Flagged honestly as an open resourcing gap, not glossed over: recommend identifying a shadow lead by Sprint 3, before UAT concentrates risk on this single role.</div>
+        </div>
+      </div>
+      <p style="font-size:13.5px;color:var(--ink-muted);margin-top:14px;">Not flagged as a bus-factor risk: Backend, Frontend, and QA are sized at 2+ FTE specifically so no single engineer is a single point of failure on the build itself.</p>
+
+      <h3 style="margin-top:32px;">Assumptions &amp; dependencies</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Assumption</th><th>Risk if wrong</th></tr></thead>
+          <tbody>
+            <tr><td>LDAP/AD integration exists and IT Ops can provision access in Discovery</td><td>Low, the brief explicitly grants this</td></tr>
+            <tr><td>Org hierarchy master data exists in a stable, exportable form</td><td>Medium-High, a well-documented "silent timeline killer" in enterprise rollouts, never actually confirmed in this brief</td></tr>
+            <tr><td>A pilot region is nominated before Design starts</td><td>Medium, blocks Design-phase UX testing with real users if delayed</td></tr>
+            <tr><td>Threshold policy (the actual % bands) is owned by Sales Ops/Compliance, not invented by engineering</td><td>Low if correctly routed; High if a default number sticks by accident</td></tr>
+            <tr><td>Backend/Frontend engineers are sourced with existing familiarity with the org's stack</td><td>Medium, net-new hires need 1-2 weeks of ramp-up before real Sprint velocity; not currently built into the Development estimate above</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tech-stack">
+      <div class="eyebrow">3</div>
+      <h2 class="section-title">Suggested Tech Stack</h2>
+      <p>Considered for scalability, security, speed, and ease of integration with internal systems, per the brief's explicit criteria. Two choices carry real cost trade-offs worth stating plainly rather than presenting as free wins.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:150px;">Layer</th><th>Recommendation</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Frontend</td><td>React + TypeScript, AG Grid-class data grid</td><td>Hierarchy/target editing is fundamentally a dense-grid interaction, not a forms interaction</td></tr>
+            <tr><td>Backend</td><td>Java/Spring Boot (or Node/NestJS if the org's stack favors it)</td><td>Safer default in a large enterprise IT environment; confirm against real internal standards in Discovery, don't assume</td></tr>
+            <tr><td>Workflow engine</td><td>Camunda (BPMN)</td><td>Directly answers the brief's "keep approval workflows configurable" requirement. Real cost: enterprise contracts run $50K-$200K+/yr with a steep learning curve for non-technical stakeholders. Accepted because a hand-rolled state machine tends to quietly become "configurable by an engineer," which breaks the brief's requirement over time</td></tr>
+            <tr><td>Database</td><td>PostgreSQL, closure-table hierarchy model</td><td>"All descendants of node X" is the system's dominant query. Closure tables trade storage overhead for consistently fast indexed queries at any depth, the only realistic path to the brief's own global-scale ask</td></tr>
+            <tr><td>Audit/event log</td><td>Append-only event store (dedicated table or Kafka-sourced sink)</td><td>Immutability matters more than query flexibility; also gives natural rollback/versioning</td></tr>
+            <tr><td>Caching</td><td>Redis</td><td>Hierarchy lookups and session data are read far more than written</td></tr>
+            <tr><td>Identity</td><td>Existing LDAP/AD via SAML/OIDC</td><td>Explicitly assumed to exist already, per the brief's own notes</td></tr>
+            <tr><td>Authorization</td><td>Open Policy Agent (OPA) or equivalent</td><td>Hierarchy-scoped access isn't expressible as static roles. Netflix runs OPA for context-aware microservice access at thousands-of-instances scale, real-world evidence this pattern holds under enterprise load</td></tr>
+            <tr><td>Integration</td><td>REST/GraphQL + Kafka/enterprise service bus</td><td>Downstream systems shouldn't poll; publish "target changed" / "approval completed" events</td></tr>
+            <tr><td>Infra</td><td>Docker + Kubernetes on existing enterprise cloud, Terraform</td><td>Avoid introducing a new cloud vendor relationship for this alone</td></tr>
+            <tr><td>Mobile (Phase 2)</td><td>React Native or Flutter, approve/reject-only scope</td><td>The mobile job is "clear my approval queue," not "edit targets," don't rebuild the full editing UX</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="eyebrow">4</div>
+      <h2 class="section-title">Feature Breakdown &amp; Prioritization</h2>
+      <p>Two different questions are hiding inside "which features Phase 1 vs. Phase 2, justify the prioritization." <strong>What's in scope at all</strong> is a MoSCoW call. <strong>What order it gets built in once it's in scope</strong> is a RICE call. Collapsing both into one RICE table is the most common prioritization mistake in a plan like this, it makes a governance-mandated Must-Have look like it lost a scoring contest to a nice-to-have, which is not what happened here.</p>
+
+      <h3 style="margin-top:8px;">Scope: MoSCoW</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:110px;">Category</th><th>Items</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tier-tag t3">Must Have</span></td><td>Trickle-down cascade, threshold approval, skip-level approval, audit trail, RBAC (all 5 brief-named), plus bulk import/export and approval delegation</td><td>The 5 named capabilities aren't separable without leaving a governance gap Compliance would reasonably block on. The 2 additions close the single largest adoption risk cheaply enough to be non-negotiable, not "nice to have"</td></tr>
+            <tr><td><span class="tier-tag t2">Should Have</span></td><td>Real-time attainment dashboard, exception-based alerts, what-if simulator, mobile approval app</td><td>Closes the brief's "performance tracking" half of the goal, but needs a trusted governance core underneath it first, or it's a dashboard nobody trusts the numbers on</td></tr>
+            <tr><td><span class="tier-tag">Could Have</span></td><td>AI-assisted target recommendations, natural-language query interface, offline mode, ICM/comp system integration</td><td>Real value, real trust risk if shipped before Phase 1/2 earn adoption; sequenced deliberately last, detailed in <a href="#more-features">More Features</a></td></tr>
+            <tr><td><span class="tier-tag t1">Won't Have (this scope)</span></td><td>Dynamic global-hierarchy config UI, gamification/leaderboards, a materiality floor on skip-level approval</td><td>Data model supports global scale later without a rewrite, but the config surface isn't worth building until expansion is real; gamification is a culture call, not a default; a materiality floor conflicts with the brief's explicit governance intent today</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:32px;">Sequence within Must Have: RICE, shown not just asserted</h3>
+      <p>Reach and Impact scored 1-5 (Impact half-steps allowed), Confidence as a percentage, Effort in person-weeks. RICE = (Reach × Impact × Confidence) ÷ Effort. Showing the inputs, not just the output, is the difference between a defensible prioritization and a number nobody can re-derive in the room.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Feature</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Effort (wk)</th><th>RICE</th><th>Build order</th></tr></thead>
+          <tbody>
+            <tr><td>RBAC + LDAP/SSO foundation</td><td>5</td><td>3</td><td>100%</td><td>4</td><td><strong>3.8</strong></td><td>Sprint 0</td></tr>
+            <tr><td>Hierarchy data model + admin CRUD</td><td>5</td><td>3</td><td>100%</td><td>5</td><td><strong>3.0</strong></td><td>Sprint 0</td></tr>
+            <tr><td>Audit trail infrastructure</td><td>5</td><td>2</td><td>100%</td><td>3</td><td><strong>3.3</strong></td><td>Sprint 0-1</td></tr>
+            <tr><td><strong>Bulk Excel import/export</strong> <em>(addition)</em></td><td>4</td><td>2</td><td>90%</td><td>2</td><td><strong>3.6</strong></td><td>Sprint 1-2</td></tr>
+            <tr><td>Trickle-down engine + hierarchy tree UI</td><td>5</td><td>3</td><td>80%</td><td>8</td><td><strong>1.5</strong></td><td>Sprint 1-2</td></tr>
+            <tr><td>Notifications (incl. DC Rep final-target notice)</td><td>5</td><td>1.5</td><td>90%</td><td>2</td><td><strong>3.4</strong></td><td>Sprint 3</td></tr>
+            <tr><td>Threshold-based approval workflow</td><td>5</td><td>2</td><td>90%</td><td>5</td><td><strong>1.8</strong></td><td>Sprint 3</td></tr>
+            <tr><td>Skip-level approval workflow</td><td>5</td><td>2</td><td>90%</td><td>4</td><td><strong>2.3</strong></td><td>Sprint 3-4</td></tr>
+            <tr><td><strong>Approval delegation</strong> <em>(addition)</em></td><td>3</td><td>2</td><td>80%</td><td>1.5</td><td><strong>3.2</strong></td><td>Sprint 4</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13.5px;color:var(--ink-muted);">Confidence is the column that carries the real signal here: RBAC and the hierarchy model sit at 100%, well-understood patterns; the trickle-down engine sits at 80%, the genuine algorithmic and edge-case risk in this system (zero-base nodes, simultaneous edits, mid-cascade org changes) — which is also why it's the single largest Effort line and the reason it still ships in Sprint 1-2 despite a middling RICE score: RBAC and the data model are its hard dependencies, not competitors for the same slot.</p>
+
+      <h3 style="margin-top:32px;">Value vs. effort, plotted</h3>
+      <p>The RICE table sequences within a fixed scope. This chart is the check on whether that sequence would still make sense if these features <em>were</em> competing for inclusion, they mostly aren't, and where the chart disagrees with "ship it anyway" is exactly where governance, not value, is doing the deciding.</p>
+      <div class="diagram-frame">
+        <svg viewBox="0 0 860 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Value versus effort quadrant chart for Phase 1 features">
+          <style>
+            .ve-axis { stroke: var(--border-strong); stroke-width: 1; }
+            .ve-quad { stroke: var(--border); stroke-width: 1; stroke-dasharray: 4 3; }
+            .ve-axis-lbl { font-family: var(--mono); font-size: 10.5px; fill: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.5px; }
+            .ve-quad-lbl { font-family: var(--mono); font-size: 10px; fill: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.5px; }
+            .ve-dot { fill: #2943CA; stroke: var(--paper); stroke-width: 2; }
+            .ve-dot-add { fill: #C99A3A; stroke: var(--paper); stroke-width: 2; }
+            .ve-lbl { font-family: 'Inter Tight', sans-serif; font-size: 11px; font-weight: 600; fill: var(--ink); }
+          </style>
+          <line class="ve-quad" x1="437" y1="40" x2="437" y2="320"/>
+          <line class="ve-quad" x1="100" y1="140" x2="780" y2="140"/>
+          <line class="ve-axis" x1="100" y1="320" x2="780" y2="320"/>
+          <line class="ve-axis" x1="100" y1="40" x2="100" y2="320"/>
+          <text x="440" y="330" class="ve-axis-lbl">Effort (person-weeks) →</text>
+          <text x="30" y="30" class="ve-axis-lbl">Impact</text>
+          <text x="105" y="55" class="ve-quad-lbl">Quick wins</text>
+          <text x="670" y="55" class="ve-quad-lbl">Big bets</text>
+          <text x="105" y="315" class="ve-quad-lbl">Fill-ins</text>
+          <text x="655" y="315" class="ve-quad-lbl">Thankless</text>
+
+          <circle class="ve-dot-add" cx="212" cy="160" r="7"/>
+          <text x="212" y="180" class="ve-lbl" text-anchor="middle">Delegation</text>
+          <circle class="ve-dot-add" cx="250" cy="160" r="7"/>
+          <text x="250" y="140" class="ve-lbl" text-anchor="middle">Bulk import</text>
+          <circle class="ve-dot" cx="250" cy="200" r="7"/>
+          <text x="250" y="222" class="ve-lbl" text-anchor="middle">Notifications</text>
+          <circle class="ve-dot" cx="325" cy="160" r="7"/>
+          <text x="325" y="140" class="ve-lbl" text-anchor="middle">Audit trail</text>
+          <circle class="ve-dot" cx="400" cy="80" r="7"/>
+          <text x="400" y="65" class="ve-lbl" text-anchor="middle">RBAC</text>
+          <circle class="ve-dot" cx="400" cy="160" r="7"/>
+          <text x="400" y="182" class="ve-lbl" text-anchor="middle">Skip-level</text>
+          <circle class="ve-dot" cx="475" cy="80" r="7"/>
+          <text x="475" y="65" class="ve-lbl" text-anchor="middle">Hierarchy model</text>
+          <circle class="ve-dot" cx="475" cy="160" r="7"/>
+          <text x="475" y="182" class="ve-lbl" text-anchor="middle">Threshold</text>
+          <circle class="ve-dot" cx="700" cy="80" r="7"/>
+          <text x="700" y="65" class="ve-lbl" text-anchor="middle">Trickle-down engine</text>
+        </svg>
+        <div class="diagram-legend">
+          <div class="dl-item"><span class="dl-sw" style="background:#2943CA;border-radius:50%;"></span>Brief-named feature</div>
+          <div class="dl-item"><span class="dl-sw" style="background:#C99A3A;border-radius:50%;"></span>Addition beyond the brief</div>
+        </div>
+        <div class="diagram-caption">The chart earns its place by disagreeing in one spot: Threshold approval and Skip-level approval sit in the lower-middle, not clearly "quick wins," on value/effort alone they'd be candidates to cut or defer. They ship anyway, at full scope, because MoSCoW already settled that question on governance grounds, not value grounds, this chart isn't allowed to relitigate it. Where the chart and the plan agree is more telling: both additions (Delegation, Bulk import) land squarely in Quick Wins, which is the actual value-based case for including them, not just a risk-mitigation argument asserted in prose.</div>
+      </div>
+
+      <h3 style="margin-top:32px;">A second lens: Kano, not just value/effort</h3>
+      <p>RICE and value/effort both ask "how much value, how cheaply." Kano asks a different question, does more of this feature make users happier, or does its absence just make them furious, three genuinely different value shapes hiding inside one Phase 1 scope.</p>
+      <div class="card-list">
+        <div class="fail-card">
+          <div class="fc-title">Basic (Must-be)</div>
+          <div class="fc-body"><strong>Audit trail.</strong> Nobody praises a working audit log. A single gap in it is treated as a P0 incident, not a bug ticket. Satisfaction is asymmetric: invisible when present, a governance failure when absent.</div>
+        </div>
+        <div class="fail-card">
+          <div class="fc-title">Performance (More-is-better)</div>
+          <div class="fc-body"><strong>Approval turnaround / cycle time.</strong> Linear payoff, every hour shaved off SLA turnaround is felt directly by a Regional Head waiting on a decision. This is the one dimension worth continuing to invest in past Phase 1.</div>
+        </div>
+        <div class="fail-card accent-left">
+          <div class="fc-title">Delighter (Unexpected)</div>
+          <div class="fc-body"><strong>DC Sales Rep read-only target view.</strong> Not asked for in the brief, costs little, and was the single most-remembered gap this project's own review process caught, the "Turn" in the underlying case study narrative. Delighters have a shelf life: once shipped, it quietly becomes a Basic expectation next cycle.</div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:32px;">Which persona each feature is actually for</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Feature</th><th>Primary persona</th><th>Job to be done</th></tr></thead>
+          <tbody>
+            <tr><td>Trickle-down cascade</td><td>Sales Director, Regional/Area/Zone Managers</td><td>Cascade a number fairly without re-keying it by hand at every layer</td></tr>
+            <tr><td>Threshold-based approval</td><td>Threshold Manager / Sales Ops</td><td>Get flagged only when a real deviation happens, not on every minor edit</td></tr>
+            <tr><td>Skip-level approval</td><td>Skip-Level Manager, Compliance</td><td>A second set of eyes on any override, regardless of size</td></tr>
+            <tr><td>Audit trail</td><td>Compliance</td><td>Defend a disputed number without reconstructing it from email</td></tr>
+            <tr><td>RBAC</td><td>IT Ops, every manager</td><td>See and edit only what's actually theirs, survive org restructures without a code change</td></tr>
+            <tr><td>Bulk import/export</td><td>Regional/Area Managers, Sales Ops</td><td>A bridge so Excel habits don't calcify into a permanent shadow process</td></tr>
+            <tr><td>Approval delegation</td><td>Regional/Area Managers</td><td>One person's vacation shouldn't stall an entire subtree's targets</td></tr>
+            <tr><td>DC Rep read-only view</td><td>DC Sales Rep</td><td>Know your own number, and that it was fairly derived, as early as possible</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="fail-card accent-left" style="margin-top:20px;">
+        <div class="fc-title">Anticipated pushback: "You added scope the brief didn't ask for, isn't that feature creep?"</div>
+        <div class="fc-body">Both additions (bulk import/export, approval delegation) are cheap, 1.5-2 person-weeks each, relative to the specific, named adoption risks they close: an unavailable approver blocking a subtree, and Sales Ops running a shadow spreadsheet process because there's no bridge. Feature creep is adding things because they're interesting; this is adding things because a risk analysis, and independently, the value/effort chart above, said they were the cheapest insurance available. <strong>What would flip it:</strong> Discovery interviews showing approver availability isn't actually a problem in this org, then delegation gets cut without hesitation.</div>
+      </div>
+
+      <h3 style="margin-top:32px;">Considered and set aside, on the record</h3>
+      <p>Writing down what didn't make the cut, and why, is what stops the same idea from being re-litigated every quarter without new information.</p>
+      <div class="card-list">
+        <div class="fail-card">
+          <div class="fc-title">Provisional (not approval-gated) cascade</div>
+          <div class="fc-body">Rejected, not deferred. Trades a real speed gain for the risk of a bad edit reaching hundreds of DC reps before a human catches it. The approval-gated design is slower on purpose.</div>
+        </div>
+        <div class="fail-card">
+          <div class="fc-title">Flat RBAC instead of a policy engine</div>
+          <div class="fc-body">Rejected. "Edit rights for my subtree only" can't be expressed as a fixed role without either a security hole or an explosion of per-node role assignments that breaks on the next org restructure.</div>
+        </div>
+        <div class="fail-card">
+          <div class="fc-title">Materiality floor on skip-level approval</div>
+          <div class="fc-body">Deferred, not rejected. Conflicts with the brief's explicit governance intent today. Revisit as a Phase 2 refinement only with real pilot data on edit-size distribution, not as a unilateral call now.</div>
+        </div>
+        <div class="fail-card">
+          <div class="fc-title">Gamification / leaderboards</div>
+          <div class="fc-body">Explicitly a culture call, not a default yes or a technical decision. Held out of every phase pending the Sales Director's read on whether it fits the org, not scored against RICE at all.</div>
+        </div>
+      </div>
+
+      <p style="margin-top:24px;font-size:14px;color:var(--ink-muted);">Everything in the Should/Could rows above, the attainment dashboard, the simulator, AI-assisted recommendations, is unpacked with full reasoning in deliverable 7, <a href="#more-features">More Features</a>, since a phasing decision and a value-add recommendation are different questions worth answering separately.</p>
+    </section>
+
+    <section id="risks">
+      <div class="eyebrow">5</div>
+      <h2 class="section-title">Risk Management</h2>
+      <p>The biggest risks to the project's success, and how each is mitigated. This register isn't a standalone list, two entries below (#3 and #5) didn't exist until the deeper work in <a href="#project-plan">Project Plan &amp; Timeline</a> and <a href="#team">Team &amp; Resource Plan</a> surfaced them; a risk register that doesn't update when the schedule and staffing plan get more detailed is already stale the day it's written.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:26px;">#</th><th>Risk</th><th>Prob. / Impact</th><th>Mitigation</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">1</td><td>Approval bottlenecks (unavailable manager stalls subtree)</td><td>High / High</td><td>SLA timer + auto-escalation + delegation, with a hard escalation ceiling so it can't stall forever</td></tr>
+            <tr><td class="mono">2</td><td>Shadow Excel process persists</td><td>High / High</td><td>Bulk import bridge + exec sponsorship + adoption tracked as a leading metric, defined as real usage not logins; Rep visibility directly reduces the incentive to keep an informal spreadsheet</td></tr>
+            <tr style="background:var(--accent-soft);"><td class="mono">3</td><td><strong>Quarterly cycle-alignment risk</strong> (a slip that crosses a cycle boundary costs a full quarter, not the slip amount)</td><td>Medium-High / High, asymmetric</td><td>Surfaced in <a href="#project-plan">Project Plan &amp; Timeline</a>: get the Sales Director's written confirmation of the real quarterly calendar before Design locks any date; treat any upstream slip past a defined trigger date as an automatic scope-cut review, not a quiet slide into the next cycle</td></tr>
+            <tr><td class="mono">4</td><td>General rollout underperformance</td><td>Medium-High / High</td><td>Aggressive first-90-days post-launch behavioral reinforcement, not just pre-launch training. ~70% of enterprise software rollouts fail to meet adoption goals; the first 90 days is the critical window before shadow-process patterns become permanently embedded; orgs with strong change management are ~6x more likely to meet rollout objectives</td></tr>
+            <tr style="background:var(--accent-soft);"><td class="mono">5</td><td><strong>Key-person dependency</strong> (3 roles at bus factor 1: Solution Architect, Sales Ops SME, Eng Manager)</td><td>Medium / High</td><td>Surfaced in <a href="#team">Team &amp; Resource Plan</a>: mandatory design-review session before Sprint 1, threshold policy signed off jointly with Compliance rather than left as one person's notes, a shadow Eng lead identified by Sprint 3</td></tr>
+            <tr><td class="mono">6</td><td>Hierarchy master-data drift mid-cycle</td><td>Medium / High</td><td>Effective-dated hierarchy versioning tied to HR/ERP feed, not manual edits</td></tr>
+            <tr><td class="mono">7</td><td>Threshold miscalibration (fatigue vs. governance gap)</td><td>Medium / Medium</td><td>Configurable bands, quarterly review with Sales Ops/Compliance</td></tr>
+            <tr><td class="mono">8</td><td>Integration risk (legacy LDAP/ERP/DMS)</td><td>Medium / Medium</td><td>Discovery-week integration spike, IT Ops embedded from day one</td></tr>
+            <tr><td class="mono">9</td><td>Compounding cascade error from bad high-level override</td><td>Low / High</td><td>Approval-gated cascade + target-set versioning/rollback + transactional application; the trickle-down engine's 80% RICE Confidence score in <a href="#features">Feature Breakdown</a> is this same risk, viewed from the estimation side rather than the mitigation side</td></tr>
+            <tr><td class="mono">10</td><td>Tool outage during the time-boxed target-setting window</td><td>Low / High</td><td>Documented manual fallback (Excel export/import), tested before each major cycle</td></tr>
+            <tr><td class="mono">11</td><td>Build-vs-buy decision proves wrong post-investment</td><td>Low (mitigated) / High</td><td>Mandatory dual-category vendor spike before Design starts, documented regardless of outcome</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="pullquote">A Harvard Business School case study on Hindustan Unilever found the exact failure mode risk #2 above is built to avoid: a retailer-digitization app with high installs and low real adoption, for three years running. "Installations signaled higher acquisition. It didn't convert into adoption." That's why the adoption KPI in the next section is defined as zero out-of-tool changes, not a login count.</p>
+
+      <h3 style="margin-top:32px;">Risk heat map</h3>
+      <p>Position = probability × impact. Color is the standard traffic-light read: red cells need an active mitigation owner watching them weekly, amber cells get the quarterly review cadence, green is where "documented and moving on" is a legitimate answer.</p>
+      <div class="diagram-frame">
+        <svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Risk heat map, probability versus impact for all 11 named risks">
+          <style>
+            .hm-cell-crit { fill: var(--dk-red-ink); }
+            .hm-cell-elev { fill: var(--dk-amber-ink); }
+            .hm-cell-watch { fill: var(--dk-green-ink); }
+            .hm-grid { stroke: var(--paper); stroke-width: 2; }
+            .hm-axis-lbl { font-family: var(--mono); font-size: 11px; fill: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+            .hm-cat-lbl { font-family: var(--mono); font-size: 10px; fill: var(--ink-faint); text-transform: uppercase; }
+            .hm-dot { fill: var(--ink); }
+            .hm-num { font-family: var(--mono); font-size: 10px; font-weight: 700; fill: #fff; }
+          </style>
+          <rect class="hm-cell-elev hm-grid" x="55" y="50" width="190" height="120"/>
+          <rect class="hm-cell-elev hm-grid" x="245" y="50" width="190" height="120"/>
+          <rect class="hm-cell-crit hm-grid" x="435" y="50" width="190" height="120"/>
+          <rect class="hm-cell-crit hm-grid" x="625" y="50" width="190" height="120"/>
+          <rect class="hm-cell-watch hm-grid" x="55" y="170" width="190" height="120"/>
+          <rect class="hm-cell-watch hm-grid" x="245" y="170" width="190" height="120"/>
+          <rect class="hm-cell-elev hm-grid" x="435" y="170" width="190" height="120"/>
+          <rect class="hm-cell-elev hm-grid" x="625" y="170" width="190" height="120"/>
+
+          <text x="10" y="114" class="hm-axis-lbl">High</text>
+          <text x="10" y="234" class="hm-axis-lbl">Med</text>
+          <text x="10" y="35" class="hm-axis-lbl">Impact</text>
+          <text x="150" y="305" class="hm-cat-lbl" text-anchor="middle">Low</text>
+          <text x="340" y="305" class="hm-cat-lbl" text-anchor="middle">Medium</text>
+          <text x="530" y="305" class="hm-cat-lbl" text-anchor="middle">Med-High</text>
+          <text x="720" y="305" class="hm-cat-lbl" text-anchor="middle">High</text>
+          <text x="440" y="325" class="hm-axis-lbl">Probability →</text>
+
+          <circle class="hm-dot" cx="680" cy="90" r="11"/><text x="680" y="94" class="hm-num" text-anchor="middle">1</text>
+          <circle class="hm-dot" cx="760" cy="120" r="11"/><text x="760" y="124" class="hm-num" text-anchor="middle">2</text>
+          <circle class="hm-dot" cx="490" cy="90" r="11"/><text x="490" y="94" class="hm-num" text-anchor="middle">3</text>
+          <circle class="hm-dot" cx="570" cy="120" r="11"/><text x="570" y="124" class="hm-num" text-anchor="middle">4</text>
+          <circle class="hm-dot" cx="300" cy="90" r="11"/><text x="300" y="94" class="hm-num" text-anchor="middle">5</text>
+          <circle class="hm-dot" cx="380" cy="120" r="11"/><text x="380" y="124" class="hm-num" text-anchor="middle">6</text>
+          <circle class="hm-dot" cx="300" cy="210" r="11"/><text x="300" y="214" class="hm-num" text-anchor="middle">7</text>
+          <circle class="hm-dot" cx="380" cy="240" r="11"/><text x="380" y="244" class="hm-num" text-anchor="middle">8</text>
+          <circle class="hm-dot" cx="100" cy="80" r="11"/><text x="100" y="84" class="hm-num" text-anchor="middle">9</text>
+          <circle class="hm-dot" cx="150" cy="115" r="11"/><text x="150" y="119" class="hm-num" text-anchor="middle">10</text>
+          <circle class="hm-dot" cx="200" cy="150" r="11"/><text x="200" y="154" class="hm-num" text-anchor="middle">11</text>
+        </svg>
+        <div class="diagram-legend">
+          <div class="dl-item"><span class="dl-sw" style="background:var(--dk-red-ink);"></span>Critical, weekly owner review</div>
+          <div class="dl-item"><span class="dl-sw" style="background:var(--dk-amber-ink);"></span>Elevated, quarterly review</div>
+          <div class="dl-item"><span class="dl-sw" style="background:var(--dk-green-ink);"></span>Watch, documented and monitored</div>
+        </div>
+        <div class="diagram-caption">Numbers match the register above. Read the bottom-right cell's emptiness on purpose: nothing in this project is high-probability/low-impact, which isn't a coincidence, a risk that's likely but survivable usually doesn't make it into a register this size in the first place. The real spread in this project is along the probability axis, not the impact axis, almost everything here is high-impact if it happens; the mitigation column is entirely about moving dots left, not down.</div>
+      </div>
+    </section>
+
+    <section id="kpis">
+      <div class="eyebrow">6</div>
+      <h2 class="section-title">KPIs for Success</h2>
+      <p>What gets tracked post-launch to measure adoption and impact, why these specific metrics and not others, how each resists being gamed, and how much of the reading to actually trust in the first few cycles. Two co-equal North Star metrics, not one, since a single speed metric can be gamed by rushing approvals, exactly the failure mode Compliance cares about most.</p>
+      <div class="stat-strip">
+        <div class="stat-cell"><div class="stat-num">&lt;5d</div><div class="stat-label">target-setting cycle time by cycle 2</div></div>
+        <div class="stat-cell"><div class="stat-num">&gt;90%</div><div class="stat-label">active compliant usage rate by cycle 3</div></div>
+        <div class="stat-cell"><div class="stat-num">100%</div><div class="stat-label">audit trail completeness, zero tolerance</div></div>
+        <div class="stat-cell"><div class="stat-num">&lt;25%</div><div class="stat-label">SLA breach rate, escalate above this for 2 cycles</div></div>
+      </div>
+
+      <h3 style="margin-top:8px;">Why these two North Stars pass the bar</h3>
+      <p>Picking a metric because it sounds right and validating it against a real standard are different exercises. Both North Stars are checked here against the same five questions, side by side, so the reasoning can be scrutinized, not just asserted.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:170px;">Criterion</th><th>Cycle Time</th><th>Adoption Rate</th></tr></thead>
+          <tbody>
+            <tr><td>Measurable</td><td>Yes, timestamped end-to-end by the audit trail itself</td><td>Yes, LDAP session logs plus audit-trail authorship</td></tr>
+            <tr><td>Actionable</td><td>Yes, SLA timers, escalation, and threshold calibration are direct levers</td><td>Yes, training, the bulk-import bridge, and exec sponsorship are direct levers</td></tr>
+            <tr><td>Leading indicator</td><td>Predicts the governance + performance-tracking goal the brief names</td><td>Predicts whether the tool becomes real infrastructure or shelfware</td></tr>
+            <tr><td>Understandable</td><td>"How many days did it take to set everyone's target this quarter?" passes the grandma test</td><td>"How many managers actually used the system instead of email?" passes the grandma test</td></tr>
+            <tr><td>Resists gaming</td><td>Not on its own, needs a guardrail, see below</td><td>Not on its own, needs a guardrail, see below</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fail-card" style="margin-top:16px;">
+        <div class="fc-title">The Actionable test, made concrete</div>
+        <div class="fc-body">If Engineering could spend a sprint on either (A) shaving 2 seconds off cascade computation, or (B) building the bulk Excel import/export bridge, which moves a North Star more? (B), decisively, it's a direct lever on Adoption Rate; (A) is imperceptible to any user. A metric that can't resolve a real trade-off like this one isn't actually actionable, it just looks like it is on a slide.</div>
+      </div>
+
+      <h3 style="margin-top:32px;">Metric hierarchy: what rolls up into what</h3>
+      <p>Two North Stars, four weekly Leading indicators, and four daily Input counters underneath them, not a flat list of eight numbers that happen to share a table.</p>
+      <div class="diagram-frame">
+        <svg viewBox="0 0 860 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Metric hierarchy diagram, North Star, Leading, and Input tiers">
+          <defs>
+            <marker id="mhArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1A3D5C"/></marker>
+            <marker id="mhArrWeak" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#918C80"/></marker>
+          </defs>
+          <style>
+            .mh-band { font-family: var(--mono); font-size: 10px; fill: var(--ink-faint); text-transform: uppercase; letter-spacing: 1px; }
+            .mh-box-ns { fill: var(--accent-soft); stroke: #1A3D5C; stroke-width: 1.5; }
+            .mh-box-lead { fill: var(--surface); stroke: #1A3D5C; stroke-width: 1.5; }
+            .mh-box-in { fill: var(--dk-amber-ink); stroke: #5C4A1A; stroke-width: 1.5; }
+            .mh-lbl { font-family: 'Inter Tight', sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--ink); }
+            .mh-lbl-sm { font-family: var(--mono); font-size: 9px; fill: var(--ink-muted); }
+            .mh-edge { stroke: #1A3D5C; stroke-width: 1.3; fill: none; marker-end: url(#mhArr); opacity: 0.55; }
+            .mh-edge-weak { stroke: #918C80; stroke-width: 1.3; stroke-dasharray: 4 3; fill: none; marker-end: url(#mhArrWeak); }
+          </style>
+          <text x="10" y="20" class="mh-band">North Star · per cycle</text>
+          <text x="10" y="160" class="mh-band">Leading · weekly</text>
+          <text x="10" y="305" class="mh-band">Input · daily (new)</text>
+
+          <rect class="mh-box-ns" x="190" y="35" width="220" height="60" rx="6"/>
+          <text x="300" y="60" class="mh-lbl" text-anchor="middle">Cycle Time</text>
+          <text x="300" y="78" class="mh-lbl-sm" text-anchor="middle">&lt; 5 business days by cycle 2</text>
+          <rect class="mh-box-ns" x="450" y="35" width="220" height="60" rx="6"/>
+          <text x="560" y="60" class="mh-lbl" text-anchor="middle">Adoption Rate</text>
+          <text x="560" y="78" class="mh-lbl-sm" text-anchor="middle">&gt; 90% by cycle 3</text>
+
+          <rect class="mh-box-lead" x="40" y="175" width="170" height="55" rx="5"/>
+          <text x="125" y="197" class="mh-lbl" text-anchor="middle" style="font-size:10.5px;">% Auto-Cascaded</text>
+          <text x="125" y="213" class="mh-lbl-sm" text-anchor="middle">diagnostic, no fixed target</text>
+          <rect class="mh-box-lead" x="230" y="175" width="170" height="55" rx="5"/>
+          <text x="315" y="197" class="mh-lbl" text-anchor="middle" style="font-size:10.5px;">Approval Engagement</text>
+          <text x="315" y="213" class="mh-lbl-sm" text-anchor="middle">&gt; 85% opened pre-SLA</text>
+          <rect class="mh-box-lead" x="420" y="175" width="170" height="55" rx="5"/>
+          <text x="505" y="197" class="mh-lbl" text-anchor="middle" style="font-size:10.5px;">Threshold Flag Precision</text>
+          <text x="505" y="213" class="mh-lbl-sm" text-anchor="middle">&gt; 70% confirmed warranted</text>
+          <rect class="mh-box-lead" x="610" y="175" width="170" height="55" rx="5"/>
+          <text x="695" y="197" class="mh-lbl" text-anchor="middle" style="font-size:10.5px;">Approval Turnaround</text>
+          <text x="695" y="213" class="mh-lbl-sm" text-anchor="middle">P50 &lt;24h / P95 &lt;48h</text>
+
+          <rect class="mh-box-in" x="40" y="320" width="170" height="55" rx="5"/>
+          <text x="125" y="342" class="mh-lbl" text-anchor="middle" style="font-size:10.5px;">Manual Overrides</text>
+          <text x="125" y="358" class="mh-lbl-sm" text-anchor="middle">monitor for spikes</text>
+          <rect class="mh-box-in" x="230" y="320" width="170" height="55" rx="5"/>
+          <text x="315" y="342" class="mh-lbl" text-anchor="middle" style="font-size:10.5px;">Approvals Completed</text>
+          <text x="315" y="358" class="mh-lbl-sm" text-anchor="middle">monitor volume</text>
+          <rect class="mh-box-in" x="420" y="320" width="170" height="55" rx="5"/>
+          <text x="505" y="342" class="mh-lbl" text-anchor="middle" style="font-size:10.5px;">Audit Log Events</text>
+          <text x="505" y="358" class="mh-lbl-sm" text-anchor="middle">1:1, zero gaps</text>
+          <rect class="mh-box-in" x="610" y="320" width="170" height="55" rx="5"/>
+          <text x="695" y="342" class="mh-lbl" text-anchor="middle" style="font-size:10.5px;">System Uptime</text>
+          <text x="695" y="358" class="mh-lbl-sm" text-anchor="middle">&ge; 99.5% in-cycle</text>
+
+          <path class="mh-edge" d="M125,320 V230"/>
+          <path class="mh-edge" d="M315,320 V230"/>
+          <path class="mh-edge" d="M505,320 V230"/>
+          <path class="mh-edge" d="M695,320 V230"/>
+
+          <path class="mh-edge" d="M125,175 L228,96"/>
+          <path class="mh-edge" d="M505,175 L372,96"/>
+          <path class="mh-edge" d="M695,175 L400,96"/>
+          <path class="mh-edge-weak" d="M315,175 L490,96"/>
+        </svg>
+        <div class="diagram-legend">
+          <div class="dl-item"><span class="dl-sw" style="background:var(--accent-soft);border:1.5px solid #1A3D5C;"></span>North Star</div>
+          <div class="dl-item"><span class="dl-sw" style="background:var(--surface);border:1.5px solid #1A3D5C;"></span>Leading, weekly</div>
+          <div class="dl-item"><span class="dl-sw" style="background:var(--dk-amber-ink);border:1.5px solid #5C4A1A;"></span>Input, daily</div>
+          <div class="dl-item"><span class="dl-sw" style="background:#918C80;"></span>Weak / indirect link</div>
+        </div>
+        <div class="diagram-caption">Honest gap, not hidden: three of the four Leading metrics feed Cycle Time; only one, Approval Engagement, has even a loose link to Adoption Rate, drawn dashed on purpose. Adoption Rate's weekly leading signal is genuinely thinner than Cycle Time's today. The fix is a dedicated weekly indicator, e.g. % eligible managers logged in during the cycle, before national rollout, not after it's already a blind spot. The Input tier is new here: it's the raw daily instrumentation the tiers above are computed from, it isn't shown as its own KPI card in the console (<a href="06_prototype.html" target="_blank" rel="noopener">06_prototype.html ↗</a>), the same way a system's request counters usually feed a latency dashboard without being a tile of their own.</div>
+      </div>
+
+      <h3 style="margin-top:32px;">The full set, by tier</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Tier</th><th>Metric</th><th>Owner</th><th>Current</th><th>Target</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tier-tag core">Primary</span></td><td>Target-Setting Cycle Time</td><td>Sales Director / PM</td><td>Unconfirmed baseline (illustrative ~18 business days)</td><td>&lt; 5 business days by cycle 2</td></tr>
+            <tr><td><span class="tier-tag t1">Co-primary</span></td><td>Active Compliant Usage Rate</td><td>PM</td><td>0% (pre-launch)</td><td>&gt; 90% by cycle 3</td></tr>
+            <tr><td><span class="tier-tag">Diagnostic</span></td><td>% Nodes Auto-Cascaded w/o Override</td><td>PM</td><td>N/A pre-launch</td><td>Track/trend, no fixed target, a rising rate can mean either miscalibration or legitimate local judgment</td></tr>
+            <tr><td><span class="tier-tag t2">Engagement guardrail</span></td><td>Approval Task Engagement Rate</td><td>PM</td><td>N/A</td><td>&gt; 85% of tasks opened before SLA deadline</td></tr>
+            <tr><td><span class="tier-tag t2">Signal-to-noise guardrail</span></td><td>Threshold Flag Precision</td><td>Sales Ops</td><td>N/A</td><td>&gt; 70% of flagged breaches confirmed warranted</td></tr>
+            <tr><td><span class="tier-tag t2">Latency guardrail</span></td><td>Approval Turnaround (P50/P95)</td><td>PM</td><td>N/A</td><td>P50 &lt; 24h / P95 &lt; 48h</td></tr>
+            <tr><td><span class="tier-tag">AI-quality (HHH)</span></td><td>Not applicable in Phase 1, no natural-language-generating component exists yet</td><td>&mdash;</td><td>Not tracked</td><td>Reserved for Phase 3 AI-assisted recommendations, activates then, not faked now</td></tr>
+            <tr><td><span class="tier-tag t3">Kill-switch</span></td><td>Audit Trail Completeness</td><td>Compliance / Eng</td><td>N/A</td><td>100%, zero tolerance, any gap treated as a P0 incident</td></tr>
+            <tr style="background:var(--accent-soft);"><td><span class="tier-tag">Input, daily</span></td><td>Manual Overrides Submitted</td><td>Sales Ops</td><td>N/A</td><td>Monitor for spikes, feeds Threshold Flag Precision and the diagnostic above</td></tr>
+            <tr style="background:var(--accent-soft);"><td><span class="tier-tag">Input, daily</span></td><td>Approvals Completed</td><td>PM</td><td>N/A</td><td>Monitor volume, feeds Approval Turnaround and Engagement Rate</td></tr>
+            <tr style="background:var(--accent-soft);"><td><span class="tier-tag">Input, daily</span></td><td>Audit Log Events Written</td><td>Compliance / Eng</td><td>N/A</td><td>1:1 with every state change, zero gaps, feeds Audit Trail Completeness</td></tr>
+            <tr style="background:var(--accent-soft);"><td><span class="tier-tag">Input, daily</span></td><td>System Uptime</td><td>IT Ops</td><td>N/A</td><td>&ge; 99.5% during the cycle window, matches NFR-3</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:32px;">Guardrails against gaming</h3>
+      <div class="card-list">
+        <div class="fail-card">
+          <div class="fc-title">Cycle Time, gamed by rushing</div>
+          <div class="fc-body">A fast cycle achieved by approvers rubber-stamping without reading isn't a win. Guardrail: Audit Trail Completeness stays at 100% regardless of speed, and Compliance owns a spot-audit sample of approval decisions each cycle, so a suspiciously fast cycle gets checked, not just celebrated.</div>
+        </div>
+        <div class="fail-card">
+          <div class="fc-title">Adoption Rate, gamed by hollow logins</div>
+          <div class="fc-body">A manager logging in without doing real work would inflate this metric under a naive definition. Guardrail: Adoption Rate is defined as zero out-of-tool target changes during the cycle, not a login count, the same distinction the <a href="#risks">Hindustan Unilever precedent</a> in Risk Management exists to enforce.</div>
+        </div>
+      </div>
+
+      <p class="pullquote" style="font-size:17px;">With only one pilot region running one cycle at launch, this plan doesn't yet meet its own stated data-quality bar, roughly 6+ weeks and 1,000+ observations, for trusting a correlation between any two of these metrics. Early readings are directional, not proof, and that's stated here on purpose rather than discovered the hard way after a confident wrong call.</p>
+
+      <h3 style="margin-top:32px;">Why SLA breach rate, not cycle time, is the pilot go/no-go metric</h3>
+      <p>Scored against STEDII (Sensitive, Timely, Efficient, Debuggable, Interpretable, Isolated), 1-3 per criterion, out of 18. Cycle time only gets one reading per pilot cycle, too slow and too confounded by real regional conditions to anchor a go/no-go decision on after a single cycle.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Metric</th><th>Sens.</th><th>Timely</th><th>Effic.</th><th>Debug.</th><th>Interp.</th><th>Isol.</th><th>Total /18</th></tr></thead>
+          <tbody>
+            <tr><td>Cycle time</td><td>2</td><td>2</td><td>3</td><td>3</td><td>3</td><td>2</td><td>15</td></tr>
+            <tr style="background:var(--accent-soft);"><td><strong>SLA breach rate</strong></td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td><strong>18, primary</strong></td></tr>
+            <tr><td>Override rate</td><td>3</td><td>3</td><td>3</td><td>2</td><td>3</td><td>2</td><td>16</td></tr>
+            <tr><td>Adoption rate</td><td>2</td><td>2</td><td>3</td><td>3</td><td>3</td><td>3</td><td>16</td></tr>
+            <tr style="background:var(--accent-soft);"><td><strong>Audit log completeness</strong></td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td><strong>18, guardrail</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:14px;color:var(--ink-muted);">SLA breach rate wins on Isolated in particular: it's scoped to the approval workflow itself, largely insulated from a distributor issue or a competitor promotion moving the market that quarter, exactly the kind of real-world noise that would otherwise get misread as a tool problem.</p>
+    </section>
+
+    <section id="more-features">
+      <div class="eyebrow">7</div>
+      <h2 class="section-title">More Features</h2>
+      <p>What I'd recommend adding beyond the five features named in the brief, to add value for the customer, and why each one earns its place rather than being scope for its own sake.</p>
+      <div class="card-list">
+        <div class="fail-card">
+          <div class="fc-title">Real-time attainment dashboard</div>
+          <div class="fc-body">Closes the "performance tracking" half of the brief's own stated goal, target-setting alone doesn't tell anyone how the field is doing against the number once it's live. The single highest-leverage Phase 2 item.</div>
+        </div>
+        <div class="fail-card">
+          <div class="fc-title">Exception-based alerts</div>
+          <div class="fc-body">Flags targets that deviate meaningfully from historical trend even when they're within the approval threshold, catching the "technically compliant but probably wrong" case pure threshold logic misses.</div>
+        </div>
+        <div class="fail-card">
+          <div class="fc-title">What-if / scenario simulator</div>
+          <div class="fc-body">Lets the Sales Director preview cascade impact before committing a national number, directly de-risking the compounding-cascade-error risk named above.</div>
+        </div>
+        <div class="fail-card">
+          <div class="fc-title">Mobile approval app</div>
+          <div class="fc-body">Approve/reject only, not full editing. The mobile job is clearing an approval queue from the field, not replicating the desktop hierarchy editor.</div>
+        </div>
+        <div class="fail-card accent-left">
+          <div class="fc-title">AI-assisted target recommendations</div>
+          <div class="fc-body">The one place competitive research found genuine whitespace, no reviewed vendor offers CPG-specific, hierarchy-aware target suggestions. Ships as a copilot: the system suggests a number with reasoning shown, a human decides. Sequenced deliberately last, a wrong AI-suggested target is a worse trust failure here than in a low-stakes product, since comp and morale sit directly downstream.</div>
+        </div>
+        <div class="fail-card accent-left">
+          <div class="fc-title">Dynamic, configurable hierarchy engine</div>
+          <div class="fc-body">Answers the brief's own global-scale ask. The data model (closure table, level-type as metadata) is built for this from Phase 1; only the admin configuration surface for defining a new country's hierarchy is deferred, so V1 stays neither hardcoded nor over-built for configurability nobody needs yet.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="disclaimer">
+  This page answers the seven deliverables requested by the SMART Target Setting Tool case-study brief, in the order the brief asked for them. "CPG Giant" is an anonymized composite, not a real, named company; the source brief was confirmed fully generic before any research was run, and no claim is made about any real organization's internal systems, vendors, or roadmap. Real, named companies referenced for external precedent (Hindustan Unilever, and the CPG beverage manufacturer in the cited Anaplan case study) are quoted from their own public case studies for outside evidence only; none are affiliated with or endorsing this exercise. All metrics, dates, and figures describing this exercise's own tool are illustrative placeholders, not sourced measurements. The full requirements list, architecture, user flow, and a structured adversarial critique are in the <a href="prd.html">standalone PRD ↗</a>; a working console prototype is at <a href="06_prototype.html" target="_blank" rel="noopener">06_prototype.html ↗</a>.
+</footer>
+
+<script>
+(function(){
+  var bar = document.getElementById('scrollbar');
+  function onScroll(){
+    var h = document.documentElement;
+    var scrolled = h.scrollTop || document.body.scrollTop;
+    var height = (h.scrollHeight - h.clientHeight) || 1;
+    bar.style.width = Math.min(100, (scrolled / height) * 100) + '%';
+
+    var sections = document.querySelectorAll('main section, main .hero');
+    var links = document.querySelectorAll('.railnav a');
+    var current = null;
+    sections.forEach(function(sec){
+      var rect = sec.getBoundingClientRect();
+      if (rect.top < 140) current = sec.id;
+    });
+    links.forEach(function(a){
+      a.classList.toggle('active', current && a.getAttribute('href') === '#' + current);
+    });
+  }
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+
+</body>
+</html>

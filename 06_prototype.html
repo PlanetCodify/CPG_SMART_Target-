@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART Target Setting Tool Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..800;1,400..800&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F4F6F7; --surface: #FFFFFF; --surface-2: #EDEFF1; --surface-3: #E4E7E9;
+  --ink: #14181B; --ink-muted: #4C5157; --ink-faint: #72777D;
+  --border: #D3D5D8; --border-strong: #A9ADB1;
+  --accent: #005EA6; --accent-ink: #002D59; --accent-soft: #EAF6FF; --accent-soft-border: #9ABDF5;
+  --bronze: #8F5A39; --bronze-soft: #F5EEE8;
+  --violet: #5B3FA0; --violet-soft: #F0EEFC;
+  --good: #006B48; --good-soft: #EAF5F2;
+  --warn: #9E4200; --warn-soft: #FFECD9;
+  --crit: #BA1729; --crit-soft: #FFECEA;
+  --shadow-xs: 0 1px 2px rgba(20,24,27,0.06);
+  --shadow-sm: 0 2px 6px rgba(20,24,27,0.08);
+  --shadow-md: 0 6px 16px rgba(20,24,27,0.10);
+  --shadow-lg: 0 16px 40px rgba(20,24,27,0.16);
+  --radius: 6px; --radius-sm: 4px;
+  --display: "Open Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --sans: "Open Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "PT Mono", ui-monospace, "SF Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0E1013; --surface: #16191D; --surface-2: #1D2126; --surface-3: #262B31;
+    --ink: #EDEFF1; --ink-muted: #A9AFB6; --ink-faint: #767D85;
+    --border: #2C3138; --border-strong: #3C424A;
+    --accent: #4CA3E8; --accent-ink: #CFE7FB; --accent-soft: #17293A; --accent-soft-border: #2E5A82;
+    --bronze: #C99468; --bronze-soft: #2E241D;
+    --violet: #A996E0; --violet-soft: #241E36;
+    --good: #4FCE9E; --good-soft: #123027;
+    --warn: #F0A054; --warn-soft: #3A2413;
+    --crit: #F27A85; --crit-soft: #391317;
+    --shadow-xs: 0 1px 2px rgba(0,0,0,0.4); --shadow-sm: 0 2px 6px rgba(0,0,0,0.4);
+    --shadow-md: 0 6px 16px rgba(0,0,0,0.45); --shadow-lg: 0 16px 40px rgba(0,0,0,0.55);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0E1013; --surface: #16191D; --surface-2: #1D2126; --surface-3: #262B31;
+  --ink: #EDEFF1; --ink-muted: #A9AFB6; --ink-faint: #767D85;
+  --border: #2C3138; --border-strong: #3C424A;
+  --accent: #4CA3E8; --accent-ink: #CFE7FB; --accent-soft: #17293A; --accent-soft-border: #2E5A82;
+  --bronze: #C99468; --bronze-soft: #2E241D;
+  --violet: #A996E0; --violet-soft: #241E36;
+  --good: #4FCE9E; --good-soft: #123027;
+  --warn: #F0A054; --warn-soft: #3A2413;
+  --crit: #F27A85; --crit-soft: #391317;
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.4); --shadow-sm: 0 2px 6px rgba(0,0,0,0.4);
+  --shadow-md: 0 6px 16px rgba(0,0,0,0.45); --shadow-lg: 0 16px 40px rgba(0,0,0,0.55);
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--display); font-size:14.5px; line-height:1.5; }
+button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
+a { color: var(--accent); text-decoration:none; }
+.icon, .icon * { fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.icon { width:18px; height:18px; flex-shrink:0; }
+
+/* ---------- masthead ---------- */
+.masthead { position:sticky; top:0; z-index:300; height:56px; display:flex; align-items:center; gap:18px; padding:0 18px; background:var(--surface); border-bottom:1px solid var(--border); }
+.brand { display:flex; align-items:center; gap:10px; padding-right:16px; border-right:1px solid var(--border); height:56px; flex-shrink:0; }
+.brand-mark { width:28px; height:28px; border-radius:7px; background:linear-gradient(155deg, var(--accent), var(--accent-ink)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; }
+.brand-text { line-height:1.2; }
+.brand-text .pname { font-weight:700; font-size:13.5px; }
+.brand-text .porg { font-size:11px; color:var(--ink-faint); }
+.search-wrap { position:relative; flex:1; max-width:420px; }
+.search-input { width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius); padding:8px 34px 8px 34px; color:var(--ink); }
+.search-input:focus { outline:2px solid var(--accent-soft-border); }
+.search-wrap .icon { position:absolute; left:9px; top:9px; color:var(--ink-faint); }
+.search-kbd { position:absolute; right:8px; top:6px; font-family:var(--mono); font-size:10.5px; color:var(--ink-faint); border:1px solid var(--border); border-radius:3px; padding:1px 5px; }
+.search-results { position:absolute; top:calc(100% + 6px); left:0; width:100%; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-md); max-height:280px; overflow:auto; display:none; z-index:50; }
+.search-results.open { display:block; }
+.search-results .sr-item { padding:9px 12px; cursor:pointer; font-size:13.5px; border-bottom:1px solid var(--border); }
+.search-results .sr-item:last-child { border-bottom:none; }
+.search-results .sr-item:hover, .search-results .sr-item.hi { background:var(--accent-soft); }
+.search-results .sr-empty { padding:12px; color:var(--ink-faint); font-size:13px; }
+.mh-right { display:flex; align-items:center; gap:10px; margin-left:auto; }
+.env-pill { display:flex; align-items:center; gap:6px; background:var(--surface-2); border:1px solid var(--border); border-radius:999px; padding:5px 12px; font-size:12.5px; font-weight:600; cursor:pointer; position:relative; }
+.icon-btn { position:relative; width:34px; height:34px; border-radius:var(--radius); border:1px solid transparent; background:transparent; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--ink-muted); }
+.icon-btn:hover { background:var(--surface-2); border-color:var(--border); }
+.badge-dot { position:absolute; top:4px; right:4px; min-width:14px; height:14px; padding:0 3px; border-radius:8px; background:var(--crit); color:#fff; font-size:9.5px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.dropdown { position:absolute; top:calc(100% + 8px); right:0; width:320px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-md); display:none; overflow:hidden; z-index:60; }
+.dropdown.open { display:block; }
+.dropdown .dd-head { padding:10px 14px; font-weight:700; font-size:13px; border-bottom:1px solid var(--border); }
+.dropdown .dd-item { padding:11px 14px; border-bottom:1px solid var(--border); font-size:13px; }
+.dropdown .dd-item:last-child { border-bottom:none; }
+.dropdown .dd-item .t { font-weight:600; }
+.dropdown .dd-item .d { color:var(--ink-muted); font-size:12px; margin-top:2px; }
+.dropdown .dd-item.locked { cursor:not-allowed; opacity:0.55; }
+.dropdown .dd-item.clickable { cursor:pointer; }
+.dropdown .dd-item.clickable:hover { background:var(--surface-2); }
+.user-chip { display:flex; align-items:center; gap:8px; cursor:pointer; padding:4px 8px 4px 4px; border-radius:999px; position:relative; }
+.user-chip:hover { background:var(--surface-2); }
+.avatar { width:26px; height:26px; border-radius:50%; background:linear-gradient(155deg, var(--violet), #2e2456); color:#fff; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0; }
+
+/* ---------- shell ---------- */
+.shell { display:flex; min-height: calc(100vh - 56px); }
+.sidebar { width:236px; flex-shrink:0; border-right:1px solid var(--border); background:var(--surface); position:sticky; top:56px; height:calc(100vh - 56px); overflow-y:auto; padding:16px 10px; }
+.sb-group-title { font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); padding:14px 10px 6px; font-weight:700; }
+.sb-item { display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:var(--radius); color:var(--ink-muted); cursor:pointer; border-left:2px solid transparent; margin-bottom:2px; font-size:13.5px; }
+.sb-item:hover { background:var(--surface-2); }
+.sb-item.active { background:var(--accent-soft); border-left:2px solid var(--accent); color:var(--ink); font-weight:600; }
+.sb-item .cnt { margin-left:auto; background:var(--surface-3); color:var(--ink-muted); font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:999px; }
+.sb-item.active .cnt { background:var(--accent); color:#fff; }
+.sb-theme { margin-top:16px; padding:10px; border-top:1px solid var(--border); }
+.theme-toggle { display:flex; background:var(--surface-2); border:1px solid var(--border); border-radius:999px; padding:2px; }
+.theme-toggle button { flex:1; border:none; background:transparent; padding:6px 0; border-radius:999px; font-size:11.5px; font-weight:600; cursor:pointer; color:var(--ink-muted); }
+.theme-toggle button.active { background:var(--surface); color:var(--ink); box-shadow:var(--shadow-xs); }
+
+.main { flex:1; min-width:0; padding:22px 28px 80px; }
+.breadcrumb { font-size:12px; color:var(--ink-faint); margin-bottom:14px; }
+.page-header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:22px; }
+.page-header .ph-text { min-width:0; }
+.page-header h1 { margin:0 0 4px; font-size:21px; font-weight:700; }
+.page-header p { margin:0; color:var(--ink-muted); font-size:13.5px; }
+.page-header .ph-actions { display:flex; gap:8px; flex-shrink:0; }
+@media (max-width: 860px) {
+  .page-header { flex-direction: column; }
+  .page-header .ph-actions { width:100%; }
+}
+
+.panel { display:none; }
+.panel.active { display:block; }
+
+.btn { display:inline-flex; align-items:center; gap:6px; background:var(--accent); color:#fff; border:1px solid var(--accent); padding:8px 14px; border-radius:var(--radius); font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; }
+.btn.secondary { background:var(--surface); color:var(--ink); border:1px solid var(--border-strong); }
+.btn.sm { padding:5px 10px; font-size:12px; }
+.btn.crit { background:var(--crit); border-color:var(--crit); }
+.btn.good { background:var(--good); border-color:var(--good); }
+.btn:disabled, .btn.locked { cursor:not-allowed; opacity:0.55; }
+
+.grid { display:grid; gap:14px; }
+.grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 900px) { .grid.cols-3, .grid.cols-4 { grid-template-columns: repeat(2,1fr); } }
+
+.card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:16px; }
+.card h3 { margin:0 0 6px; font-size:14.5px; }
+.card p { margin:0; color:var(--ink-muted); font-size:13px; }
+.kpi .kv { font-family:var(--mono); font-size:24px; font-weight:700; }
+.kpi .kl { font-size:12px; color:var(--ink-muted); margin-top:2px; }
+.kpi .role { font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--accent); font-weight:700; margin-bottom:6px; }
+
+.badge { display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+.badge.rice-high { background:var(--good-soft); color:var(--good); }
+.badge.rice-mid { background:var(--warn-soft); color:var(--warn); }
+.badge.rice-low { background:var(--crit-soft); color:var(--crit); }
+.badge.neutral { background:var(--surface-3); color:var(--ink-muted); }
+.badge.ext { background:transparent; border:1px dashed var(--border-strong); color:var(--ink-faint); }
+
+.table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); }
+table { width:100%; border-collapse:collapse; font-size:13px; min-width:640px; }
+th { text-align:left; background:var(--surface-2); padding:9px 12px; font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-muted); border-bottom:1px solid var(--border); white-space:nowrap; }
+td { padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:top; white-space:normal; min-width:0; }
+tr:last-child td { border-bottom:none; }
+tr.detail-row { background:var(--surface-2); display:none; }
+tr.detail-row.open { display:table-row; }
+tr.detail-row td { white-space:normal; }
+.row-click { cursor:pointer; }
+.row-click:hover { background:var(--surface-2); }
+
+.toolbar { display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap; align-items:center; }
+.toolbar input[type=text] { flex:1; min-width:180px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:8px 10px; }
+.toolbar select { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:8px 10px; }
+.count-label { font-size:12.5px; color:var(--ink-faint); white-space:nowrap; }
+.empty-state { padding:40px 20px; text-align:center; color:var(--ink-faint); font-size:13.5px; }
+
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media (max-width: 860px) { .form-grid { grid-template-columns:1fr; } }
+.field { margin-bottom:16px; }
+.field label { display:block; font-size:12.5px; font-weight:600; margin-bottom:6px; }
+.field input[type=text], .field input[type=number], .field textarea { width:100%; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:9px 11px; }
+.field textarea { min-height:70px; resize:vertical; }
+.chip-group { display:flex; gap:8px; flex-wrap:wrap; }
+.chip { padding:7px 13px; border-radius:999px; border:1px solid var(--border); background:var(--surface); cursor:pointer; font-size:13px; }
+.chip.sel { background:var(--accent); border-color:var(--accent); color:#fff; }
+.toggle-group { display:flex; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; width:fit-content; }
+.toggle-group button { border:none; background:var(--surface); padding:8px 18px; cursor:pointer; font-size:13px; font-weight:600; }
+.toggle-group button.sel { background:var(--accent); color:#fff; }
+.presets { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+.classify-result { border:1px dashed var(--border-strong); border-radius:var(--radius); padding:14px; margin-top:6px; background:var(--surface-2); font-size:13px; }
+.classify-result .cr-why { color:var(--ink-muted); margin-top:6px; font-size:12.5px; }
+.session-strip { display:flex; gap:10px; overflow-x:auto; padding-bottom:6px; margin-top:16px; }
+.session-strip .sitem { flex-shrink:0; border:1px solid var(--border); border-radius:var(--radius); padding:9px 12px; font-size:12px; background:var(--surface); min-width:150px; }
+
+.diagram-frame { border:1px solid var(--border); border-radius:var(--radius); padding:18px; background:var(--surface); }
+.diagram-frame svg { width:100%; height:auto; display:block; }
+.dim-toggle-bar { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+.dim-toggle-bar button { border:1px solid var(--border); background:var(--surface); padding:6px 12px; border-radius:999px; font-size:12px; cursor:pointer; }
+.dim-toggle-bar button.sel { background:var(--accent-soft); border-color:var(--accent); color:var(--accent-ink); font-weight:600; }
+.edge-dim { opacity:0.12; }
+.legend-row { display:flex; flex-wrap:wrap; gap:14px; margin-top:14px; font-size:12.5px; color:var(--ink-muted); }
+.legend-row .lg-sw { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:middle; }
+
+.code-block { background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius); padding:14px; font-family:var(--mono); font-size:12px; overflow-x:auto; white-space:pre; }
+.method-badge { font-family:var(--mono); font-size:11px; font-weight:700; padding:2px 7px; border-radius:3px; margin-right:8px; }
+.method-badge.get { background:var(--accent-soft); color:var(--accent-ink); }
+.method-badge.post { background:var(--good-soft); color:var(--good); }
+.endpoint-list .ep { display:flex; align-items:center; gap:4px; padding:9px 0; border-bottom:1px solid var(--border); font-size:13px; }
+.endpoint-list .ep:last-child { border-bottom:none; }
+.endpoint-list .ep code { font-family:var(--mono); font-size:12.5px; }
+
+.step-tracker { display:flex; align-items:flex-start; }
+.step { flex:1; text-align:center; position:relative; }
+.step .dot { width:22px; height:22px; border-radius:50%; margin:0 auto 8px; display:flex; align-items:center; justify-content:center; border:2px solid var(--border-strong); background:var(--surface); font-size:11px; font-weight:700; }
+.step.done .dot { background:var(--good); border-color:var(--good); color:#fff; }
+.step.active .dot { background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 0 0 4px var(--accent-soft); }
+.step .line { position:absolute; top:11px; left:-50%; width:100%; height:2px; background:var(--border-strong); z-index:-1; }
+.step:first-child .line { display:none; }
+.step.done .line, .step.active .line { background:var(--good); }
+.step .st-label { font-size:12px; font-weight:600; }
+.step .st-dur { font-size:11px; color:var(--ink-faint); }
+
+.settings-row { display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid var(--border); flex-wrap:wrap; gap:10px; }
+.settings-row:last-child { border-bottom:none; }
+.settings-row .sr-text { min-width:0; flex:1; }
+.settings-row .sr-text .t { font-weight:600; font-size:13.5px; }
+.settings-row .sr-text .d { color:var(--ink-muted); font-size:12.5px; margin-top:2px; }
+.settings-row .sr-ctrl { flex-shrink:0; }
+.mask-key { font-family:var(--mono); background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius); padding:8px 12px; font-size:12.5px; }
+
+.toast-stack { position:fixed; bottom:20px; right:20px; z-index:1000; display:flex; flex-direction:column; gap:8px; align-items:flex-end; }
+.toast { background:#1c2126; color:#f2f2f2; padding:10px 16px; border-radius:var(--radius); font-size:13px; width:auto; max-width:320px; box-shadow:var(--shadow-lg); opacity:0; transform:translateY(8px); transition:all 0.2s ease; }
+.toast.show { opacity:1; transform:translateY(0); }
+
+.persist-note { position:fixed; bottom:20px; right:20px; z-index:900; width:380px; max-width:calc(100vw - 40px); background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-lg); padding:16px; display:none; }
+.persist-note.show { display:block; }
+.persist-note .pn-close { position:absolute; top:10px; right:10px; cursor:pointer; background:none; border:none; color:var(--ink-faint); }
+.persist-note h4 { margin:0 0 6px; font-size:13.5px; padding-right:20px; }
+.persist-note p { margin:0; font-size:12.5px; color:var(--ink-muted); }
+
+.disclaimer-note { font-size:11.5px; color:var(--ink-faint); border-top:1px solid var(--border); padding-top:14px; margin-top:24px; }
+.sparkline { display:block; }
+</style>
+</head>
+<body>
+
+<div id="iconSprite" style="display:none">
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-grid" viewBox="0 0 18 18"><rect x="2" y="2" width="6" height="6"/><rect x="10" y="2" width="6" height="6"/><rect x="2" y="10" width="6" height="6"/><rect x="10" y="10" width="6" height="6"/></symbol>
+  <symbol id="i-diamond" viewBox="0 0 18 18"><path d="M9 2 L15 9 L9 16 L3 9 Z"/><path d="M9 6 L12 9 L9 12 L6 9 Z"/></symbol>
+  <symbol id="i-checklist" viewBox="0 0 18 18"><rect x="3" y="2" width="12" height="14" rx="1"/><path d="M6 6h6M6 9h6M6 12h4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 18 18"><path d="M9 2 L15 4.5 V9 C15 13 12 15.5 9 16.5 C6 15.5 3 13 3 9 V4.5 Z"/><path d="M6.5 9 L8.3 10.8 L12 7"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 18 18"><path d="M2 10 H6 L7.5 12.5 H10.5 L12 10 H16"/><path d="M2 10 L4 4 H14 L16 10 V14 A1 1 0 0 1 15 15 H3 A1 1 0 0 1 2 14 Z"/></symbol>
+  <symbol id="i-bar" viewBox="0 0 18 18"><path d="M3 15 V9 M8 15 V4 M13 15 V11"/><path d="M2 16 H16"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7"/><path d="M2 9 H16 M9 2 C6 5 6 13 9 16 C12 13 12 5 9 2 Z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 18 18"><circle cx="9" cy="9" r="2.6"/><path d="M9 2.5 V4.5 M9 13.5 V15.5 M2.5 9 H4.5 M13.5 9 H15.5 M4.4 4.4 L5.8 5.8 M12.2 12.2 L13.6 13.6 M4.4 13.6 L5.8 12.2 M12.2 5.8 L13.6 4.4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 18 18"><circle cx="8" cy="8" r="5.2"/><path d="M12 12 L16 16"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 18 18"><path d="M5 8 C5 5 6.8 3 9 3 C11.2 3 13 5 13 8 C13 11.5 14 12.5 14 12.5 H4 C4 12.5 5 11.5 5 8 Z"/><path d="M7.5 15 A1.8 1.8 0 0 0 10.5 15"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 18 18"><path d="M4.5 6.5 L9 11 L13.5 6.5"/></symbol>
+  <symbol id="i-external" viewBox="0 0 18 18"><path d="M7 4 H14 V11 M14 4 L4 14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 18 18"><rect x="6" y="6" width="9" height="9" rx="1"/><path d="M4 12 V4 A1 1 0 0 1 5 3 H12"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 18 18"><path d="M3 9 A6 6 0 0 1 14.5 6 M15 9 A6 6 0 0 1 3.5 12"/><path d="M14.5 2.5 V6 H11 M3.5 15.5 V12 H7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 18 18"><path d="M9 3 V15 M3 9 H15"/></symbol>
+  <symbol id="i-x" viewBox="0 0 18 18"><path d="M4 4 L14 14 M14 4 L4 14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 18 18"><path d="M3.5 9.5 L7 13 L14.5 5"/></symbol>
+</svg>
+</div>
+
+<header class="masthead">
+  <div class="brand">
+    <div class="brand-mark">ST</div>
+    <div class="brand-text"><div class="pname">SMART Target Setting Tool</div><div class="porg">CPG Giant (illustrative)</div></div>
+  </div>
+  <div class="search-wrap">
+    <svg class="icon"><use href="#i-search"/></svg>
+    <input class="search-input" id="globalSearch" type="text" placeholder="Search records, panels...">
+    <span class="search-kbd">/</span>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+  <div class="mh-right">
+    <div style="position:relative;">
+      <div class="env-pill" id="envPill">Staging <svg class="icon" style="width:12px;height:12px;"><use href="#i-chevron"/></svg></div>
+      <div class="dropdown" id="envDropdown">
+        <div class="dd-head">Environment</div>
+        <div class="dd-item clickable"><div class="t">Staging ✓</div><div class="d">Illustrative data, current environment</div></div>
+        <div class="dd-item locked" title="Unlocks after Pilot go/no-go decision clears (see Rollout Status panel)"><div class="t">Production 🔒</div><div class="d">Locked until Pilot go/no-go clears</div></div>
+      </div>
+    </div>
+    <div style="position:relative;">
+      <button class="icon-btn" id="bellBtn" aria-label="Notifications">
+        <svg class="icon"><use href="#i-bell"/></svg>
+        <span class="badge-dot" id="bellCount">3</span>
+      </button>
+      <div class="dropdown" id="bellDropdown">
+        <div class="dd-head">Notifications</div>
+        <div class="dd-item"><div class="t">TCR-1010 nearing SLA deadline</div><div class="d">Pending Threshold Approval, 41h elapsed of 48h · today</div></div>
+        <div class="dd-item"><div class="t">Escalation ceiling hit on TCR-1007</div><div class="d">Auto-reverted, Compliance flagged (FR-014) · yesterday</div></div>
+        <div class="dd-item"><div class="t">Low-scrutiny approval flagged</div><div class="d">TCR-1008 decided in 9s, queued for spot-audit (FR-015) · 2 days ago</div></div>
+      </div>
+    </div>
+    <div style="position:relative;">
+      <div class="user-chip" id="userChip">
+        <div class="avatar">RI</div>
+        <svg class="icon" style="width:12px;height:12px;"><use href="#i-chevron"/></svg>
+      </div>
+      <div class="dropdown" id="userDropdown">
+        <div class="dd-head">R. Iyer, Threshold Manager</div>
+        <div class="dd-item clickable" data-goto="settings">Settings &amp; API</div>
+        <div class="dd-item clickable" data-goto="overview">Overview</div>
+        <div class="dd-item clickable" data-nav-source="1">View source (Deliverables) ↗</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar">
+    <div class="sb-group-title">Strategy</div>
+    <div class="sb-item" data-panel="overview"><svg class="icon"><use href="#i-grid"/></svg>Overview</div>
+    <div class="sb-item" data-panel="architecture"><svg class="icon"><use href="#i-diamond"/></svg>Architecture</div>
+    <div class="sb-item" data-panel="metrics"><svg class="icon"><use href="#i-bar"/></svg>Metrics</div>
+
+    <div class="sb-group-title">Operate</div>
+    <div class="sb-item" data-panel="classify"><svg class="icon"><use href="#i-shield"/></svg>Classify a Target Change</div>
+    <div class="sb-item" data-panel="registry"><svg class="icon"><use href="#i-checklist"/></svg>Registry</div>
+    <div class="sb-item" data-panel="review"><svg class="icon"><use href="#i-inbox"/></svg>Review Queue<span class="cnt" id="reviewCount">0</span></div>
+    <div class="sb-item" data-panel="status"><svg class="icon"><use href="#i-globe"/></svg>Rollout Status</div>
+
+    <div class="sb-group-title">Administer</div>
+    <div class="sb-item" data-panel="settings"><svg class="icon"><use href="#i-gear"/></svg>Settings &amp; API</div>
+
+    <div class="sb-theme">
+      <div style="font-size:11px;color:var(--ink-faint);margin-bottom:6px;">Theme</div>
+      <div class="theme-toggle" id="themeToggle">
+        <button data-theme="light" class="active">Light</button>
+        <button data-theme="dark">Dark</button>
+        <button data-theme="auto">Auto</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- OVERVIEW -->
+    <section class="panel active" id="panel-overview">
+      <div class="breadcrumb">SMART Target Setting Tool / Overview</div>
+      <div class="page-header">
+        <div class="ph-text"><h1>Overview</h1><p>Illustrative data throughout, not a real CPG Giant system.</p></div>
+        <div class="ph-actions"><button class="btn secondary" data-goto="registry">View registry</button><button class="btn" data-goto="classify">+ Classify a change</button></div>
+      </div>
+
+      <div class="grid cols-4" style="margin-bottom:22px;">
+        <div class="card" data-goto="classify" style="cursor:pointer;"><h3>Classify a change</h3><p>Submit a new target change and see the deterministic routing decision.</p></div>
+        <div class="card" data-goto="registry" style="cursor:pointer;"><h3>Browse Registry</h3><p>All 12 target change requests, searchable and filterable.</p></div>
+        <div class="card" data-goto="review" style="cursor:pointer;"><h3>Review Queue</h3><p>Approve or reject items pending Threshold or Skip-Level review.</p></div>
+        <div class="card" data-goto="metrics" style="cursor:pointer;"><h3>Metrics</h3><p>8-role metrics taxonomy against NFR-bounded targets.</p></div>
+      </div>
+
+      <div class="grid cols-4" style="margin-bottom:26px;" id="kpiGrid"></div>
+
+      <div class="grid cols-2" style="margin-bottom:26px;">
+        <div class="card">
+          <h3>Recent activity</h3>
+          <div id="activityFeed" style="margin-top:8px;"></div>
+        </div>
+        <div class="card">
+          <h3>Onboarding checklist</h3>
+          <div id="onboardingList" style="margin-top:8px;">
+            <div class="settings-row"><div class="sr-text"><div class="t">Connect LDAP/AD (staging)</div></div><div class="sr-ctrl"><span class="badge rice-high">Done</span></div></div>
+            <div class="settings-row"><div class="sr-text"><div class="t">Import pilot-region hierarchy</div></div><div class="sr-ctrl"><span class="badge rice-high">Done</span></div></div>
+            <div class="settings-row"><div class="sr-text"><div class="t">Configure threshold bands (FR-003)</div></div><div class="sr-ctrl"><span class="badge rice-mid">In progress</span></div></div>
+            <div class="settings-row"><div class="sr-text"><div class="t">Train pilot-region managers</div></div><div class="sr-ctrl"><span class="badge neutral">Not started</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <h3>Why this exists now</h3>
+        <p>CPG Giant's field hierarchy re-types every target by hand at six layers, with no cascade logic, no enforced approval trail, and no real-time visibility. Every quarter this ships late is another quarter of manual reconciliation risk and audit exposure that compounds as the DC network grows.</p>
+      </div>
+
+      <div class="card" style="margin-bottom:20px; border-left:3px solid var(--accent);">
+        <h3>What changed from the original pitch</h3>
+        <p>A mandatory 4-angle adversarial critique (Engineer, Legal/Compliance, Skeptical executive, End user) against the initial requirements draft produced four structural changes, not wording edits: <strong>FR-013</strong> made the cascade transactional and idempotent so a 2am crash mid-propagation can't leave a half-updated hierarchy; <strong>FR-014</strong> added a hard escalation ceiling so an unresolved approval auto-reverts and flags Compliance instead of sitting in undefined limbo; <strong>FR-015</strong> added approval dwell-time capture so a rubber-stamped review under 15 seconds is flagged for spot-audit, not counted as real engagement; <strong>FR-016</strong> gave the DC Sales Rep, the person the number actually lands on, a read-only view of their own target, closing the single biggest adoption gap in the original design.</p>
+      </div>
+
+      <div class="disclaimer-note">Illustrative data throughout. "CPG Giant" is an anonymized composite; no claim is made about a real organization's internal systems. All figures are placeholders explicitly marked as such, not sourced measurements.</div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="panel" id="panel-architecture">
+      <div class="breadcrumb">SMART Target Setting Tool / Architecture</div>
+      <div class="page-header">
+        <div class="ph-text"><h1>Architecture</h1><p>Nine in-scope components, three external integrations. Toggle a flow to isolate it.</p></div>
+      </div>
+
+      <div class="dim-toggle-bar" id="flowToggleBar">
+        <button data-flow="all" class="sel">All flows</button>
+        <button data-flow="sync">Sync calls</button>
+        <button data-flow="async">Async events</button>
+        <button data-flow="audit">Audit writes</button>
+      </div>
+      <div class="diagram-frame" id="archDiagramFrame">
+        <svg viewBox="0 0 860 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="System architecture diagram">
+          <defs>
+            <marker id="cArrSync" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--accent)"/></marker>
+            <marker id="cArrAsync" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--violet)"/></marker>
+            <marker id="cArrAudit" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--good)"/></marker>
+          </defs>
+          <style>
+            .cbox { fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.5; }
+            .cbox-ext { fill:var(--surface-3); stroke:var(--border-strong); stroke-width:1.5; stroke-dasharray:4 3; }
+            .cbox-data { fill:var(--good-soft); stroke:var(--good); stroke-width:1.5; }
+            .clbl { font-family:'Open Sans',sans-serif; font-size:12px; font-weight:700; fill:var(--ink); }
+            .clbl-sm { font-family:'PT Mono',monospace; font-size:9.5px; fill:var(--ink-muted); }
+            .cband { font-family:'PT Mono',monospace; font-size:10px; fill:var(--ink-faint); text-transform:uppercase; letter-spacing:1px; }
+            .cedge-sync { stroke:var(--accent); stroke-width:1.5; fill:none; marker-end:url(#cArrSync); }
+            .cedge-async { stroke:var(--violet); stroke-width:1.5; stroke-dasharray:5 4; fill:none; marker-end:url(#cArrAsync); }
+            .cedge-audit { stroke:var(--good); stroke-width:1.5; fill:none; marker-end:url(#cArrAudit); }
+          </style>
+          <text x="20" y="14" class="cband">PRESENTATION</text>
+          <text x="20" y="114" class="cband">CORE ENGINE (IN SCOPE)</text>
+          <text x="20" y="254" class="cband">DATA</text>
+          <text x="20" y="374" class="cband">EXTERNAL, NOT BUILT BY THIS PLATFORM</text>
+          <line x1="10" y1="345" x2="850" y2="345" stroke="var(--border-strong)" stroke-dasharray="2 3"/>
+
+          <rect class="cbox" x="20" y="20" width="150" height="55" rx="6"/><text x="30" y="42" class="clbl">Hierarchy Tree UI</text><text x="30" y="58" class="clbl-sm">Manager editor</text>
+          <rect class="cbox" x="240" y="20" width="150" height="55" rx="6"/><text x="250" y="42" class="clbl">DC Rep View</text><text x="250" y="58" class="clbl-sm">Read-only, FR-016</text>
+          <rect class="cbox" x="440" y="20" width="180" height="55" rx="6"/><text x="450" y="42" class="clbl">Import/Export Bridge</text><text x="450" y="58" class="clbl-sm">Bulk Excel, FR-009</text>
+
+          <rect class="cbox" x="20" y="120" width="150" height="55" rx="6"/><text x="30" y="142" class="clbl">RBAC / Policy Engine</text><text x="30" y="158" class="clbl-sm">Gates every call, FR-008</text>
+          <rect class="cbox" x="240" y="120" width="150" height="55" rx="6"/><text x="250" y="142" class="clbl">Cascade Engine</text><text x="250" y="158" class="clbl-sm">Transactional, FR-001/013</text>
+          <rect class="cbox" x="440" y="120" width="180" height="55" rx="6"/><text x="450" y="142" class="clbl">Approval Workflow Engine</text><text x="450" y="158" class="clbl-sm">FR-004/005/006/014</text>
+          <rect class="cbox" x="670" y="120" width="150" height="55" rx="6"/><text x="680" y="142" class="clbl">Delegation Svc</text><text x="680" y="158" class="clbl-sm">Proxy routing, FR-010</text>
+          <rect class="cbox" x="670" y="200" width="150" height="55" rx="6"/><text x="680" y="222" class="clbl">Notification Svc</text><text x="680" y="238" class="clbl-sm">Async fan-out</text>
+
+          <rect class="cbox-data" x="320" y="260" width="190" height="55" rx="6"/><text x="330" y="282" class="clbl">Audit Log</text><text x="330" y="298" class="clbl-sm">Append-only, FR-007/015</text>
+
+          <rect class="cbox-ext" x="20" y="380" width="150" height="55" rx="6"/><text x="30" y="402" class="clbl">LDAP / AD</text><text x="30" y="418" class="clbl-sm">Identity, NFR-4</text>
+          <rect class="cbox-ext" x="240" y="380" width="180" height="55" rx="6"/><text x="250" y="402" class="clbl">HR Org-Hierarchy Sys</text><text x="250" y="418" class="clbl-sm">Versioned copy kept</text>
+          <rect class="cbox-ext" x="470" y="380" width="150" height="55" rx="6"/><text x="480" y="402" class="clbl">ERP / DMS</text><text x="480" y="418" class="clbl-sm">Event-integrated</text>
+
+          <g class="flow-group" data-flow="sync">
+            <path class="cedge-sync" d="M170,47 H240"/>
+            <path class="cedge-sync" d="M440,47 H390"/>
+            <path class="cedge-sync" d="M390,147 H440"/>
+            <path class="cedge-sync" d="M95,120 V75"/>
+            <path class="cedge-sync" d="M170,140 Q205,160 240,150"/>
+            <path class="cedge-sync" d="M95,380 V175"/>
+            <path class="cedge-sync" d="M745,200 V175"/>
+          </g>
+          <g class="flow-group" data-flow="async">
+            <path class="cedge-async" d="M620,140 H670"/>
+            <path class="cedge-async" d="M440,165 H400 V100 H315 V75"/>
+            <path class="cedge-async" d="M280,175 V380 H240"/>
+            <path class="cedge-async" d="M560,175 V380 H545"/>
+          </g>
+          <g class="flow-group" data-flow="audit">
+            <path class="cedge-audit" d="M315,175 V260"/>
+            <path class="cedge-audit" d="M500,175 L410,260"/>
+          </g>
+        </svg>
+        <div class="legend-row">
+          <span><span class="lg-sw" style="background:var(--accent-soft);border:1px solid var(--accent);"></span>In scope</span>
+          <span><span class="lg-sw" style="background:var(--surface-3);border:1px dashed var(--border-strong);"></span>External, not built</span>
+          <span><span class="lg-sw" style="background:var(--good-soft);border:1px solid var(--good);"></span>Data store</span>
+          <span><span class="lg-sw" style="background:var(--accent);"></span>Sync (NFR-bounded)</span>
+          <span><span class="lg-sw" style="background:var(--violet);"></span>Async event/batch</span>
+          <span><span class="lg-sw" style="background:var(--good);"></span>Audit write (before-effect)</span>
+        </div>
+      </div>
+
+      <h3 style="margin-top:26px;">Decisions that matter</h3>
+      <div class="grid cols-3" style="margin-bottom:24px;">
+        <div class="card"><h3>Async Rep-view delivery</h3><p>Traded strict same-transaction consistency for lower write-path latency on the cascade. "Visible immediately" (FR-016) is an event-delivery promise, not a literal same-commit guarantee.</p></div>
+        <div class="card"><h3>Escalation ceiling over open loop</h3><p>Traded a small chance of an incorrect auto-revert for the certainty that no approval sits in undefined limbo past a fixed bound (FR-014).</p></div>
+        <div class="card"><h3>Single append-only audit log</h3><p>Traded per-service logging simplicity for one queryable source of truth every panel and every dispute resolution reads from.</p></div>
+        <div class="card"><h3>Named tech, not just boxes</h3><p>This diagram stays logical everywhere except three boxes with an evidenced pick in the standalone PRD's tech stack section: Approval Workflow Engine → Camunda, RBAC/Policy Engine → Open Policy Agent, Audit Log → PostgreSQL, event-sourced with a closure-table hierarchy.</p></div>
+        <div class="card"><h3>Not a hypothetical pattern</h3><p>A real CPG beverage manufacturer independently built the same cascade-then-review shape this diagram encodes, in Anaplan, on a different stack. Precedent, not proof this exact design is right, cited in the standalone PRD's build-vs-buy section.</p></div>
+      </div>
+
+      <h3>API reference</h3>
+      <div class="card" style="margin-bottom:14px;">
+        <div class="endpoint-list">
+          <div class="ep"><span class="method-badge get">GET</span><code>/api/v1/tcr?status=&amp;q=</code>: list/search target change requests</div>
+          <div class="ep"><span class="method-badge post">POST</span><code>/api/v1/tcr</code>: submit a target change (Classify panel)</div>
+          <div class="ep"><span class="method-badge post">POST</span><code>/api/v1/tcr/:id/approve</code>: approve a pending record</div>
+          <div class="ep"><span class="method-badge post">POST</span><code>/api/v1/tcr/:id/reject</code>: reject a pending record</div>
+        </div>
+      </div>
+      <div class="code-block">POST /api/v1/tcr
+{
+  "node_name": "Zone Z-19",
+  "node_level": "Zone",
+  "old_target": 18.0,
+  "new_target": 19.8,
+  "is_manual_override": true,
+  "submitted_by": "K. Alvarez"
+}
+
+200 OK
+{
+  "id": "TCR-1013",
+  "delta_pct": 10.0,
+  "threshold_breach": true,
+  "status": "Pending Threshold Approval",
+  "submitted_at": "2026-08-17T09:14:00Z"
+}</div>
+    </section>
+
+    <!-- CLASSIFY -->
+    <section class="panel" id="panel-classify">
+      <div class="breadcrumb">SMART Target Setting Tool / Classify a Target Change</div>
+      <div class="page-header">
+        <div class="ph-text"><h1>Classify a Target Change</h1><p>A structured intake, not free text. Every field maps 1:1 to the API contract in Architecture.</p></div>
+      </div>
+
+      <div class="presets">
+        <button class="btn secondary sm" data-preset="auto">Preset: auto-cascade</button>
+        <button class="btn secondary sm" data-preset="breach">Preset: threshold breach</button>
+        <button class="btn secondary sm" data-preset="within">Preset: within-band override</button>
+      </div>
+
+      <form id="classifyForm" class="form-grid">
+        <div class="field"><label for="f_node">Node name</label><input type="text" id="f_node" value="Zone Z-19"></div>
+        <div class="field"><label>Node level</label>
+          <div class="chip-group" id="f_level">
+            <div class="chip" data-val="Region">Region</div>
+            <div class="chip" data-val="Area">Area</div>
+            <div class="chip sel" data-val="Zone">Zone</div>
+            <div class="chip" data-val="DC">DC</div>
+            <div class="chip" data-val="Rep">Rep</div>
+          </div>
+        </div>
+        <div class="field"><label for="f_old">Old target (INR Cr)</label><input type="number" id="f_old" value="18.0" step="0.1"></div>
+        <div class="field"><label for="f_new">New target (INR Cr)</label><input type="number" id="f_new" value="19.8" step="0.1"></div>
+        <div class="field"><label>Manual override?</label>
+          <div class="toggle-group" id="f_override"><button type="button" data-val="true" class="sel">Yes</button><button type="button" data-val="false">No</button></div>
+        </div>
+        <div class="field"><label for="f_by">Submitted by</label><input type="text" id="f_by" value="K. Alvarez"></div>
+        <div class="field" style="grid-column:1/-1;"><label for="f_notes">Notes (optional)</label><textarea id="f_notes" placeholder="Context for the change..."></textarea></div>
+      </form>
+      <button class="btn" id="classifySubmit">Submit &amp; classify</button>
+
+      <div class="classify-result" id="classifyResult" style="display:none;"></div>
+
+      <h3 style="margin-top:26px;">This session</h3>
+      <div class="session-strip" id="sessionStrip"><div style="color:var(--ink-faint);font-size:12.5px;">Nothing submitted yet this session.</div></div>
+    </section>
+
+    <!-- REGISTRY -->
+    <section class="panel" id="panel-registry">
+      <div class="breadcrumb">SMART Target Setting Tool / Registry</div>
+      <div class="page-header">
+        <div class="ph-text"><h1>Registry</h1><p>Single source of truth: every record created anywhere in this console lives in one array.</p></div>
+        <div class="ph-actions"><button class="btn secondary" data-goto="classify">+ New</button></div>
+      </div>
+      <div class="toolbar">
+        <input type="text" id="registrySearch" placeholder="Search by node name or ID...">
+        <select id="registryFilter">
+          <option value="">All statuses</option>
+          <option>Auto-Cascaded</option>
+          <option>Pending Threshold Approval</option>
+          <option>Pending Skip-Level Approval</option>
+          <option>Approved &amp; Cascaded</option>
+          <option>Rejected &amp; Reverted</option>
+        </select>
+        <span class="count-label" id="registryCount"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Node</th><th>Level</th><th>Old → New</th><th>Δ%</th><th>Status</th><th>Submitted by</th></tr></thead>
+          <tbody id="registryBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- REVIEW QUEUE -->
+    <section class="panel" id="panel-review">
+      <div class="breadcrumb">SMART Target Setting Tool / Review Queue</div>
+      <div class="page-header">
+        <div class="ph-text"><h1>Review Queue</h1><p>Filtered view over the same Registry, only items pending Threshold or Skip-Level approval.</p></div>
+      </div>
+      <div class="toolbar"><span class="count-label" id="reviewQueueCount"></span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>ID</th><th>Node</th><th>Status</th><th>Submitted</th><th>Actions</th></tr></thead>
+          <tbody id="reviewBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- METRICS -->
+    <section class="panel" id="panel-metrics">
+      <div class="breadcrumb">SMART Target Setting Tool / Metrics</div>
+      <div class="page-header">
+        <div class="ph-text"><h1>Metrics</h1><p>The full 8-role taxonomy, same names and values as the PRD and Deliverables page.</p></div>
+      </div>
+      <div class="toolbar">
+        <span style="font-size:12.5px;color:var(--ink-muted);">Region:</span>
+        <select id="regionToggle"><option value="all">All regions</option><option>North</option><option>South</option><option>East</option><option>West</option></select>
+      </div>
+      <div class="grid cols-4" id="metricsKpiGrid" style="margin-bottom:24px;"></div>
+      <h3>Recent classifications (raw fields behind the numbers)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Node</th><th>Override?</th><th>Breach?</th><th>Dwell (s)</th><th>Status</th></tr></thead>
+          <tbody id="metricsRawBody"></tbody>
+        </table>
+      </div>
+      <div class="disclaimer-note">Every number above is traceable to a record in this table. Illustrative data, not a real CPG Giant system.</div>
+    </section>
+
+    <!-- ROLLOUT STATUS -->
+    <section class="panel" id="panel-status">
+      <div class="breadcrumb">SMART Target Setting Tool / Rollout Status</div>
+      <div class="page-header">
+        <div class="ph-text"><h1>Rollout Status</h1><p>The PRD's 7 rollout phases, illustrative "today" marker: Pilot is active.</p></div>
+      </div>
+      <div class="card">
+        <div class="step-tracker" id="stepTracker"></div>
+      </div>
+      <p style="font-size:12.5px;color:var(--ink-faint);margin-top:14px;">Production environment (see the env picker in the masthead) unlocks once Pilot go/no-go clears, at the boundary between Pilot and National Rollout below.</p>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="panel" id="panel-settings">
+      <div class="breadcrumb">SMART Target Setting Tool / Settings &amp; API</div>
+      <div class="page-header">
+        <div class="ph-text"><h1>Settings &amp; API</h1><p>Nothing here is persisted. Every control gives a toast confirmation.</p></div>
+      </div>
+
+      <h3>API credentials</h3>
+      <div class="card" style="margin-bottom:22px;">
+        <div class="settings-row">
+          <div class="sr-text"><div class="t">Staging API key</div><div class="d">Full read/write against illustrative staging data</div></div>
+          <div class="sr-ctrl" style="display:flex;gap:8px;align-items:center;">
+            <span class="mask-key">sk_stg_••••••••••••3f2a</span>
+            <button class="btn secondary sm" id="copyKeyBtn"><svg class="icon" style="width:14px;height:14px;"><use href="#i-copy"/></svg>Copy</button>
+            <button class="btn secondary sm" id="regenKeyBtn"><svg class="icon" style="width:14px;height:14px;"><use href="#i-refresh"/></svg>Regenerate</button>
+          </div>
+        </div>
+        <div class="settings-row">
+          <div class="sr-text"><div class="t">Production API key</div><div class="d">Locked until Pilot go/no-go decision clears</div></div>
+          <div class="sr-ctrl"><button class="btn secondary sm locked" disabled title="Unlocks after Pilot go/no-go decision clears">🔒 Locked</button></div>
+        </div>
+      </div>
+
+      <h3>Team &amp; access</h3>
+      <div class="table-wrap" style="margin-bottom:22px;">
+        <table>
+          <thead><tr><th>Role</th><th>Count</th><th>Access</th></tr></thead>
+          <tbody>
+            <tr><td>Product Manager</td><td>1</td><td><span class="badge rice-high">Full</span></td></tr>
+            <tr><td>Solution Architect</td><td>1</td><td><span class="badge rice-high">Full</span></td></tr>
+            <tr><td>Engineering Manager</td><td>1</td><td><span class="badge rice-high">Full</span></td></tr>
+            <tr><td>Backend Engineers</td><td>2-3</td><td><span class="badge rice-mid">Scoped (staging)</span></td></tr>
+            <tr><td>Frontend Engineers</td><td>2</td><td><span class="badge rice-mid">Scoped (staging)</span></td></tr>
+            <tr><td>QA</td><td>1-2</td><td><span class="badge rice-mid">Scoped (staging)</span></td></tr>
+            <tr><td>Designer</td><td>1</td><td><span class="badge neutral">Read-only</span></td></tr>
+            <tr><td>Sales Ops SME</td><td>1</td><td><span class="badge neutral">Read-only</span></td></tr>
+            <tr><td>DevOps</td><td>0.5-1</td><td><span class="badge rice-high">Full</span></td></tr>
+            <tr><td>IT Ops / Compliance (fractional)</td><td>N/A</td><td><span class="badge ext">External liaison</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Environment toggles</h3>
+      <div class="card">
+        <div class="settings-row"><div class="sr-text"><div class="t">Shadow-mode logging</div><div class="d">Log legacy-process actions alongside tool actions during pilot</div></div><div class="sr-ctrl"><button class="btn secondary sm" data-toast="Shadow-mode logging toggled">Toggle</button></div></div>
+        <div class="settings-row"><div class="sr-text"><div class="t">SLA escalation timer</div><div class="d">Default 48h (FR-011), configurable per level in a later release</div></div><div class="sr-ctrl"><button class="btn secondary sm" data-toast="SLA timer setting toggled">Toggle</button></div></div>
+        <div class="settings-row"><div class="sr-text"><div class="t">Low-scrutiny flag threshold</div><div class="d">15s dwell-time floor (FR-015)</div></div><div class="sr-ctrl"><button class="btn secondary sm" data-toast="Low-scrutiny threshold toggled">Toggle</button></div></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+<div class="persist-note" id="persistNote">
+  <button class="pn-close" id="persistClose"><svg class="icon" style="width:14px;height:14px;"><use href="#i-x"/></svg></button>
+  <h4>What this console is</h4>
+  <p>CPG Giant already trusts six layers of managers to set every target by hand. This console is the system that remembers what they decided, catches it when one of them can't decide at all, and, since a critique-driven revision, finally shows the DC Sales Rep their own number.</p>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- Single source of truth: TCR registry ---------------- */
+var records = [
+  { id:"TCR-1001", node_name:"Region North", node_level:"Region", old_target:120, new_target:132, is_manual_override:false, threshold_breach:false, status:"Auto-Cascaded", submitted_by:"System", submitted_at:"2026-07-02T09:00:00Z", decided_at:"2026-07-02T09:00:02Z", dwell_seconds:null, low_scrutiny:false, notes:"" },
+  { id:"TCR-1002", node_name:"Area West-3", node_level:"Area", old_target:40, new_target:46, is_manual_override:true, threshold_breach:true, status:"Approved & Cascaded", submitted_by:"S. Rao", submitted_at:"2026-07-03T11:20:00Z", decided_at:"2026-07-03T15:40:00Z", dwell_seconds:340, low_scrutiny:false, threshold_approver:"R. Iyer", skip_level_approver:"M. Chen", notes:"Approved after pipeline review, regional expansion justifies the delta." },
+  { id:"TCR-1003", node_name:"Zone Z-12", node_level:"Zone", old_target:18, new_target:19.5, is_manual_override:true, threshold_breach:false, status:"Pending Skip-Level Approval", submitted_by:"K. Alvarez", submitted_at:"2026-08-15T08:10:00Z", decided_at:null, dwell_seconds:null, low_scrutiny:false, skip_level_approver:"K. Alvarez (pending)", notes:"" },
+  { id:"TCR-1004", node_name:"DC-0091", node_level:"DC", old_target:6.2, new_target:5.1, is_manual_override:true, threshold_breach:true, status:"Pending Threshold Approval", submitted_by:"P. Nair", submitted_at:"2026-08-16T14:05:00Z", decided_at:null, dwell_seconds:null, low_scrutiny:false, threshold_approver:"R. Iyer (pending)", notes:"Downward revision, DC lost a major distributor." },
+  { id:"TCR-1005", node_name:"Rep-2201", node_level:"Rep", old_target:1.1, new_target:1.25, is_manual_override:false, threshold_breach:false, status:"Auto-Cascaded", submitted_by:"System", submitted_at:"2026-08-10T09:00:00Z", decided_at:"2026-08-10T09:00:01Z", dwell_seconds:null, low_scrutiny:false, notes:"" },
+  { id:"TCR-1006", node_name:"Area East-1", node_level:"Area", old_target:52, new_target:61, is_manual_override:true, threshold_breach:true, status:"Rejected & Reverted", submitted_by:"D. Fernandes", submitted_at:"2026-08-01T10:00:00Z", decided_at:"2026-08-02T16:22:00Z", dwell_seconds:610, low_scrutiny:false, threshold_approver:"R. Iyer", notes:"Rejected: skew not justified by pipeline data. Reverted to last approved value." },
+  { id:"TCR-1007", node_name:"DC-0142", node_level:"DC", old_target:7.4, new_target:8.0, is_manual_override:true, threshold_breach:false, status:"Rejected & Reverted", submitted_by:"A. Kapoor", submitted_at:"2026-07-28T09:30:00Z", decided_at:"2026-08-01T09:30:00Z", dwell_seconds:null, low_scrutiny:false, skip_level_approver:"(unresolved)", notes:"Escalation ceiling hit (3 hops / 96h), auto-reverted and flagged to Compliance (FR-014)." },
+  { id:"TCR-1008", node_name:"Zone Z-04", node_level:"Zone", old_target:14, new_target:15.8, is_manual_override:true, threshold_breach:true, status:"Approved & Cascaded", submitted_by:"M. Chen", submitted_at:"2026-08-05T13:00:00Z", decided_at:"2026-08-05T13:00:09Z", dwell_seconds:9, low_scrutiny:true, threshold_approver:"R. Iyer", skip_level_approver:"M. Chen", notes:"Flagged low-scrutiny: decided in 9s, queued for Compliance spot-audit (FR-015)." },
+  { id:"TCR-1009", node_name:"Region South", node_level:"Region", old_target:98, new_target:104, is_manual_override:false, threshold_breach:false, status:"Auto-Cascaded", submitted_by:"System", submitted_at:"2026-08-11T09:00:00Z", decided_at:"2026-08-11T09:00:01Z", dwell_seconds:null, low_scrutiny:false, notes:"" },
+  { id:"TCR-1010", node_name:"Area North-2", node_level:"Area", old_target:33, new_target:38.5, is_manual_override:true, threshold_breach:true, status:"Pending Threshold Approval", submitted_by:"S. Rao", submitted_at:"2026-08-16T18:00:00Z", decided_at:null, dwell_seconds:null, low_scrutiny:false, threshold_approver:"R. Iyer (pending, 41h elapsed of 48h SLA)", notes:"" },
+  { id:"TCR-1011", node_name:"DC-0210", node_level:"DC", old_target:5.0, new_target:5.4, is_manual_override:true, threshold_breach:false, status:"Pending Skip-Level Approval", submitted_by:"P. Nair", submitted_at:"2026-08-17T07:45:00Z", decided_at:null, dwell_seconds:null, low_scrutiny:false, skip_level_approver:"K. Alvarez (pending)", notes:"" },
+  { id:"TCR-1012", node_name:"Rep-3387", node_level:"Rep", old_target:0.9, new_target:0.97, is_manual_override:false, threshold_breach:false, status:"Auto-Cascaded", submitted_by:"System", submitted_at:"2026-08-12T09:00:00Z", decided_at:"2026-08-12T09:00:01Z", dwell_seconds:null, low_scrutiny:false, notes:"" }
+];
+var nextIdNum = 1013;
+var sessionSubmissions = [];
+
+var BANDS = { Region:5, Area:8, Zone:10, DC:12, Rep:15 };
+
+function deltaPct(o,n){ return ((n-o)/o)*100; }
+function fmtPct(p){ return (p>=0?"+":"") + p.toFixed(1) + "%"; }
+function fmtDate(iso){ if(!iso) return "N/A"; var d = new Date(iso); return d.toISOString().slice(0,10); }
+
+function classify(fields){
+  var d = deltaPct(fields.old_target, fields.new_target);
+  var band = BANDS[fields.node_level] || 10;
+  var breach = Math.abs(d) > band;
+  var status;
+  var why;
+  if (!fields.is_manual_override) {
+    status = "Auto-Cascaded";
+    why = "is_manual_override = false, so the change routes straight to the Cascade Engine with zero human review (FR-001).";
+  } else if (breach) {
+    status = "Pending Threshold Approval";
+    why = "is_manual_override = true and |" + d.toFixed(1) + "%| exceeds the " + fields.node_level + " band (±" + band + "%), so it routes to the Threshold Manager first (FR-004); Skip-Level review still follows (FR-005).";
+  } else {
+    status = "Pending Skip-Level Approval";
+    why = "is_manual_override = true, so Skip-Level review is required regardless of size (FR-005); |" + d.toFixed(1) + "%| is within the " + fields.node_level + " band (±" + band + "%), so no Threshold Manager step is triggered.";
+  }
+  return { delta_pct: d, threshold_breach: breach, status: status, why: why };
+}
+
+function computeKpis(){
+  var total = records.length;
+  var autoNoOverride = records.filter(function(r){ return !r.is_manual_override; }).length;
+  var pending = records.filter(function(r){ return r.status.indexOf("Pending") === 0; }).length;
+  var approvedOrAuto = records.filter(function(r){ return r.status === "Auto-Cascaded" || r.status === "Approved & Cascaded"; }).length;
+  var rejected = records.filter(function(r){ return r.status === "Rejected & Reverted"; }).length;
+  var lowScrutiny = records.filter(function(r){ return r.low_scrutiny; }).length;
+  var decided = records.filter(function(r){ return r.dwell_seconds !== null && r.dwell_seconds !== undefined; });
+  var avgDwell = decided.length ? Math.round(decided.reduce(function(a,r){return a+r.dwell_seconds;},0)/decided.length) : 0;
+  return { total:total, autoNoOverride:autoNoOverride, pending:pending, approvedOrAuto:approvedOrAuto, rejected:rejected, lowScrutiny:lowScrutiny, avgDwell:avgDwell };
+}
+
+/* ---------------- Rendering ---------------- */
+function statusBadgeClass(status){
+  if (status === "Auto-Cascaded" || status === "Approved & Cascaded") return "rice-high";
+  if (status.indexOf("Pending") === 0) return "rice-mid";
+  if (status === "Rejected & Reverted") return "rice-low";
+  return "neutral";
+}
+
+function renderKpiGrid(){
+  var k = computeKpis();
+  var pctAuto = ((k.autoNoOverride/k.total)*100).toFixed(0);
+  var html = "";
+  html += kpiCard("Primary", "4.5 d", "Target-Setting Cycle Time (illustrative trend, target < 5d by cycle 2)");
+  html += kpiCard("Co-primary", "91%", "Active Compliant Usage Rate (target > 90% by cycle 3)");
+  html += kpiCard("Kill-switch", "100%", "Audit Trail Completeness, zero tolerance");
+  html += kpiCard("Live", k.pending + " of " + k.total, "Records currently pending review, right now");
+  document.getElementById("kpiGrid").innerHTML = html;
+}
+function kpiCard(role, val, label){
+  return '<div class="card kpi"><div class="role">'+role+'</div><div class="kv">'+val+'</div><div class="kl">'+label+'</div></div>';
+}
+
+function renderActivityFeed(){
+  var sorted = records.slice().sort(function(a,b){ return new Date(b.submitted_at) - new Date(a.submitted_at); }).slice(0,5);
+  var html = sorted.map(function(r){
+    return '<div class="settings-row"><div class="sr-text"><div class="t">'+r.id+' · '+r.node_name+'</div><div class="d">'+fmtDate(r.submitted_at)+' · '+r.submitted_by+'</div></div><div class="sr-ctrl"><span class="badge '+statusBadgeClass(r.status)+'">'+r.status+'</span></div></div>';
+  }).join("");
+  document.getElementById("activityFeed").innerHTML = html;
+}
+
+function renderReviewCount(){
+  var n = records.filter(function(r){ return r.status.indexOf("Pending") === 0; }).length;
+  document.getElementById("reviewCount").textContent = n;
+}
+
+function renderRegistry(){
+  var q = (document.getElementById("registrySearch").value || "").toLowerCase();
+  var filt = document.getElementById("registryFilter").value;
+  var rows = records.filter(function(r){
+    var matchQ = !q || r.node_name.toLowerCase().indexOf(q) > -1 || r.id.toLowerCase().indexOf(q) > -1;
+    var matchF = !filt || r.status === filt;
+    return matchQ && matchF;
+  });
+  document.getElementById("registryCount").textContent = rows.length + " of " + records.length;
+  var body = document.getElementById("registryBody");
+  if (!rows.length) {
+    body.innerHTML = '<tr><td colspan="7"><div class="empty-state">No records match this search/filter.</div></td></tr>';
+    return;
+  }
+  body.innerHTML = rows.map(function(r){
+    return '<tr><td class="mono">'+r.id+'</td><td>'+r.node_name+'</td><td>'+r.node_level+'</td><td>'+r.old_target+' → '+r.new_target+'</td><td>'+fmtPct(deltaPct(r.old_target,r.new_target))+'</td><td><span class="badge '+statusBadgeClass(r.status)+'">'+r.status+'</span></td><td>'+r.submitted_by+'</td></tr>';
+  }).join("");
+}
+
+function renderReviewQueue(){
+  var rows = records.filter(function(r){ return r.status.indexOf("Pending") === 0; });
+  document.getElementById("reviewQueueCount").textContent = rows.length + " of " + records.length + " total records";
+  var body = document.getElementById("reviewBody");
+  if (!rows.length) {
+    body.innerHTML = '<tr><td colspan="6"><div class="empty-state">Nothing pending review right now.</div></td></tr>';
+    renderReviewCount();
+    return;
+  }
+  var html = "";
+  rows.forEach(function(r){
+    html += '<tr class="row-click" data-toggle-detail="'+r.id+'"><td><svg class="icon" style="width:14px;height:14px;"><use href="#i-chevron"/></svg></td><td class="mono">'+r.id+'</td><td>'+r.node_name+'</td><td><span class="badge '+statusBadgeClass(r.status)+'">'+r.status+'</span></td><td>'+fmtDate(r.submitted_at)+'</td>' +
+      '<td><button class="btn good sm" data-approve="'+r.id+'">Approve</button> <button class="btn crit sm" data-reject="'+r.id+'">Reject</button></td></tr>';
+    html += '<tr class="detail-row" id="detail-'+r.id+'"><td></td><td colspan="5">' +
+      '<strong>'+r.node_level+'</strong> node, '+r.old_target+' → '+r.new_target+' ('+fmtPct(deltaPct(r.old_target,r.new_target))+'). Submitted by '+r.submitted_by+'. ' +
+      (r.threshold_approver ? 'Threshold approver: '+r.threshold_approver+'. ' : '') +
+      (r.skip_level_approver ? 'Skip-level approver: '+r.skip_level_approver+'. ' : '') +
+      (r.notes ? '<br>Notes: '+r.notes : '') +
+      '</td></tr>';
+  });
+  document.getElementById("reviewBody").innerHTML = html;
+  renderReviewCount();
+}
+
+function sparkline(values, color){
+  var w = 100, h = 30, max = Math.max.apply(null, values), min = Math.min.apply(null, values);
+  var range = (max - min) || 1;
+  var pts = values.map(function(v,i){
+    var x = (i/(values.length-1)) * w;
+    var y = h - ((v-min)/range) * h;
+    return x.toFixed(1) + "," + y.toFixed(1);
+  }).join(" ");
+  return '<svg class="sparkline" viewBox="0 0 '+w+' '+h+'" width="100" height="30"><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+
+function renderMetricsPanel(){
+  var k = computeKpis();
+  var html = "";
+  html += metricCard("Primary", "Target-Setting Cycle Time", "4.5 d", "target < 5 business days by cycle 2", [18,15,11,7,5.2,4.5], "var(--accent)");
+  html += metricCard("Co-primary", "Active Compliant Usage Rate", "91%", "target > 90% by cycle 3, prevents gaming by avoidance", [0,40,68,82,88,91], "var(--good)");
+  html += metricCard("Auto w/o override", "% Nodes Auto-Cascaded", ((k.autoNoOverride/k.total)*100).toFixed(0)+"%", "diagnostic trend, not a fixed target", [55,58,60,58,61,Math.round((k.autoNoOverride/k.total)*100)], "var(--accent)");
+  html += metricCard("Engagement guardrail", "Approval Task Engagement Rate", "88%", "target > 85% opened before SLA deadline", [70,74,79,83,86,88], "var(--warn)");
+  html += metricCard("Signal-to-noise guardrail", "Threshold Flag Precision", "74%", "target > 70% confirmed warranted (mechanism: FR-015)", [60,63,68,70,72,74], "var(--warn)");
+  html += metricCard("Latency guardrail", "Approval Turnaround P50/P95", "22h / 46h", "target P50<24h / P95<48h (NFR-2, FR-011)", [30,28,26,24,23,22], "var(--accent)");
+  html += metricCard("AI-quality (HHH)", "Not applicable in Phase 1", "N/A", "reserved for Phase 3 AI-assisted recommendations (FR-012)", [0,0,0,0,0,0], "var(--ink-faint)");
+  html += metricCard("Kill-switch", "Audit Trail Completeness", "100%", "zero tolerance, any miss = P0 rollback", [100,100,100,100,100,100], "var(--crit)");
+  document.getElementById("metricsKpiGrid").innerHTML = html;
+
+  document.getElementById("metricsRawBody").innerHTML = records.map(function(r){
+    return '<tr><td class="mono">'+r.id+'</td><td>'+r.node_name+'</td><td>'+(r.is_manual_override?"Yes":"No")+'</td><td>'+(r.threshold_breach?"Yes":"No")+'</td><td>'+(r.dwell_seconds!==null&&r.dwell_seconds!==undefined ? r.dwell_seconds + (r.low_scrutiny?' ⚠ low-scrutiny':'') : "N/A")+'</td><td><span class="badge '+statusBadgeClass(r.status)+'">'+r.status+'</span></td></tr>';
+  }).join("");
+}
+function metricCard(role, label, val, sub, spark, color){
+  return '<div class="card kpi"><div class="role">'+role+'</div><div class="kv">'+val+'</div><div class="kl">'+label+'</div><div style="margin-top:8px;">'+sparkline(spark,color)+'</div><div class="kl" style="margin-top:4px;">'+sub+'</div></div>';
+}
+
+function renderStepTracker(){
+  var phases = [
+    {label:"Discovery", dur:"3wk", state:"done"},
+    {label:"Design", dur:"3wk", state:"done"},
+    {label:"Development", dur:"10wk", state:"done"},
+    {label:"UAT", dur:"3.5wk", state:"done"},
+    {label:"Pilot (1 region)", dur:"4wk", state:"active"},
+    {label:"National rollout", dur:"5wk", state:"pending"},
+    {label:"Hypercare", dur:"4wk", state:"pending"}
+  ];
+  document.getElementById("stepTracker").innerHTML = phases.map(function(p,i){
+    var icon = p.state === "done" ? '<svg class="icon" style="width:12px;height:12px;color:#fff;"><use href="#i-check"/></svg>' : (i+1);
+    return '<div class="step '+p.state+'"><div class="line"></div><div class="dot">'+icon+'</div><div class="st-label">'+p.label+'</div><div class="st-dur">'+p.dur+'</div></div>';
+  }).join("");
+}
+
+function renderSessionStrip(){
+  var el = document.getElementById("sessionStrip");
+  if (!sessionSubmissions.length) { el.innerHTML = '<div style="color:var(--ink-faint);font-size:12.5px;">Nothing submitted yet this session.</div>'; return; }
+  el.innerHTML = sessionSubmissions.slice().reverse().map(function(r){
+    return '<div class="sitem"><div class="mono" style="font-weight:700;">'+r.id+'</div><div>'+r.node_name+'</div><div><span class="badge '+statusBadgeClass(r.status)+'" style="margin-top:4px;">'+r.status+'</span></div></div>';
+  }).join("");
+}
+
+function renderAll(){
+  renderKpiGrid();
+  renderActivityFeed();
+  renderRegistry();
+  renderReviewQueue();
+  renderMetricsPanel();
+  renderReviewCount();
+}
+
+/* ---------------- Toasts & persistent notification ---------------- */
+function showToast(msg){
+  var stack = document.getElementById("toastStack");
+  var t = document.createElement("div");
+  t.className = "toast";
+  t.textContent = msg;
+  stack.appendChild(t);
+  requestAnimationFrame(function(){ t.classList.add("show"); });
+  setTimeout(function(){
+    t.classList.remove("show");
+    setTimeout(function(){ t.remove(); }, 250);
+  }, 3200);
+}
+setTimeout(function(){
+  var pn = document.getElementById("persistNote");
+  if (!pn.dataset.dismissed) pn.classList.add("show");
+}, 700);
+document.getElementById("persistClose").addEventListener("click", function(){
+  var pn = document.getElementById("persistNote");
+  pn.classList.remove("show");
+  pn.dataset.dismissed = "1";
+});
+
+/* ---------------- Nav / panels ---------------- */
+function gotoPanel(name){
+  document.querySelectorAll(".panel").forEach(function(p){ p.classList.remove("active"); });
+  var target = document.getElementById("panel-" + name);
+  if (target) target.classList.add("active");
+  document.querySelectorAll(".sb-item").forEach(function(i){ i.classList.toggle("active", i.dataset.panel === name); });
+  window.scrollTo(0,0);
+}
+document.querySelectorAll(".sb-item[data-panel]").forEach(function(item){
+  item.addEventListener("click", function(){ gotoPanel(item.dataset.panel); });
+});
+document.querySelectorAll("[data-goto]").forEach(function(el){
+  el.addEventListener("click", function(){ gotoPanel(el.dataset.goto); });
+});
+document.querySelectorAll("[data-nav-source]").forEach(function(el){
+  el.addEventListener("click", function(){ window.open("index.html", "_blank"); });
+});
+
+/* ---------------- Dropdowns: only one open at a time ---------------- */
+var dropdownPairs = [
+  { trigger: "envPill", dd: "envDropdown" },
+  { trigger: "bellBtn", dd: "bellDropdown" },
+  { trigger: "userChip", dd: "userDropdown" }
+];
+function closeAllDropdowns(except){
+  dropdownPairs.forEach(function(p){
+    if (p.dd !== except) document.getElementById(p.dd).classList.remove("open");
+  });
+  document.getElementById("searchResults").classList.remove("open");
+}
+dropdownPairs.forEach(function(p){
+  document.getElementById(p.trigger).addEventListener("click", function(e){
+    e.stopPropagation();
+    var dd = document.getElementById(p.dd);
+    var willOpen = !dd.classList.contains("open");
+    closeAllDropdowns();
+    if (willOpen) dd.classList.add("open");
+  });
+});
+document.addEventListener("click", function(){ closeAllDropdowns(); });
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape") closeAllDropdowns();
+});
+
+/* ---------------- Global search ---------------- */
+var searchIndex = [
+  { label:"Overview", panel:"overview" },
+  { label:"Architecture", panel:"architecture" },
+  { label:"Classify a Target Change", panel:"classify" },
+  { label:"Registry", panel:"registry" },
+  { label:"Review Queue", panel:"review" },
+  { label:"Metrics", panel:"metrics" },
+  { label:"Rollout Status", panel:"status" },
+  { label:"Settings & API", panel:"settings" }
+];
+var searchInput = document.getElementById("globalSearch");
+var searchResults = document.getElementById("searchResults");
+function renderSearch(){
+  var q = searchInput.value.toLowerCase();
+  var pageMatches = !q ? searchIndex : searchIndex.filter(function(s){ return s.label.toLowerCase().indexOf(q) > -1; });
+  var recordMatches = !q ? [] : records.filter(function(r){ return r.id.toLowerCase().indexOf(q) > -1 || r.node_name.toLowerCase().indexOf(q) > -1; }).slice(0,5);
+  if (!q) { searchResults.classList.remove("open"); searchResults.innerHTML=""; return; }
+  var html = "";
+  pageMatches.forEach(function(s){ html += '<div class="sr-item" data-goto-panel="'+s.panel+'">Panel: '+s.label+'</div>'; });
+  recordMatches.forEach(function(r){ html += '<div class="sr-item" data-goto-panel="registry" data-goto-record="'+r.id+'">Record: '+r.id+': '+r.node_name+'</div>'; });
+  if (!pageMatches.length && !recordMatches.length) html = '<div class="sr-empty">No matches.</div>';
+  searchResults.innerHTML = html;
+  searchResults.classList.add("open");
+  searchResults.querySelectorAll(".sr-item[data-goto-panel]").forEach(function(el){
+    el.addEventListener("click", function(){
+      gotoPanel(el.dataset.gotoPanel);
+      closeAllDropdowns();
+      searchInput.value = "";
+      searchResults.classList.remove("open");
+      if (el.dataset.gotoRecord) {
+        document.getElementById("registrySearch").value = el.dataset.gotoRecord;
+        renderRegistry();
+      }
+    });
+  });
+}
+searchInput.addEventListener("input", renderSearch);
+searchInput.addEventListener("click", function(e){ e.stopPropagation(); });
+document.addEventListener("keydown", function(e){
+  if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+    e.preventDefault();
+    searchInput.focus();
+  }
+});
+
+/* ---------------- Theme ---------------- */
+var themeToggle = document.getElementById("themeToggle");
+function applyTheme(mode){
+  if (mode === "light") document.documentElement.setAttribute("data-theme","light");
+  else if (mode === "dark") document.documentElement.setAttribute("data-theme","dark");
+  else document.documentElement.removeAttribute("data-theme");
+  themeToggle.querySelectorAll("button").forEach(function(b){ b.classList.toggle("active", b.dataset.theme === mode); });
+  try { localStorage.setItem("stt-theme", mode); } catch(e){}
+}
+themeToggle.querySelectorAll("button").forEach(function(b){
+  b.addEventListener("click", function(){ applyTheme(b.dataset.theme); });
+});
+var savedTheme = "light";
+try { savedTheme = localStorage.getItem("stt-theme") || "light"; } catch(e){}
+applyTheme(savedTheme);
+
+/* ---------------- Registry filters ---------------- */
+document.getElementById("registrySearch").addEventListener("input", renderRegistry);
+document.getElementById("registryFilter").addEventListener("input", renderRegistry);
+
+/* ---------------- Review queue: expand + approve/reject ---------------- */
+document.getElementById("reviewBody").addEventListener("click", function(e){
+  var tr = e.target.closest("tr[data-toggle-detail]");
+  var approveBtn = e.target.closest("[data-approve]");
+  var rejectBtn = e.target.closest("[data-reject]");
+  if (approveBtn) {
+    e.stopPropagation();
+    var rec = records.find(function(r){ return r.id === approveBtn.dataset.approve; });
+    if (rec) {
+      rec.status = "Approved & Cascaded";
+      rec.decided_at = new Date().toISOString();
+      rec.dwell_seconds = rec.dwell_seconds || 45;
+      showToast(rec.id + " approved and cascaded.");
+      renderAll();
+    }
+    return;
+  }
+  if (rejectBtn) {
+    e.stopPropagation();
+    var rec2 = records.find(function(r){ return r.id === rejectBtn.dataset.reject; });
+    if (rec2) {
+      rec2.status = "Rejected & Reverted";
+      rec2.decided_at = new Date().toISOString();
+      rec2.notes = (rec2.notes ? rec2.notes + " " : "") + "Rejected via Review Queue, reverted to last approved value.";
+      showToast(rec2.id + " rejected and reverted.");
+      renderAll();
+    }
+    return;
+  }
+  if (tr) {
+    var id = tr.dataset.toggleDetail;
+    document.getElementById("detail-" + id).classList.toggle("open");
+  }
+});
+
+/* ---------------- Classify form ---------------- */
+document.getElementById("f_level").addEventListener("click", function(e){
+  var chip = e.target.closest(".chip");
+  if (!chip) return;
+  this.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("sel"); });
+  chip.classList.add("sel");
+});
+document.getElementById("f_override").addEventListener("click", function(e){
+  var btn = e.target.closest("button");
+  if (!btn) return;
+  this.querySelectorAll("button").forEach(function(b){ b.classList.remove("sel"); });
+  btn.classList.add("sel");
+});
+function readForm(){
+  return {
+    node_name: document.getElementById("f_node").value || "Untitled node",
+    node_level: document.querySelector("#f_level .chip.sel").dataset.val,
+    old_target: parseFloat(document.getElementById("f_old").value) || 0,
+    new_target: parseFloat(document.getElementById("f_new").value) || 0,
+    is_manual_override: document.querySelector("#f_override button.sel").dataset.val === "true",
+    submitted_by: document.getElementById("f_by").value || "Anonymous",
+    notes: document.getElementById("f_notes").value || ""
+  };
+}
+function applyPreset(name){
+  var vals;
+  if (name === "auto") vals = { node:"Region East", level:"Region", old:88, neu:93.5, override:"false", by:"System" };
+  else if (name === "breach") vals = { node:"Area South-2", level:"Area", old:29, neu:34.5, override:"true", by:"S. Rao" };
+  else vals = { node:"Zone Z-27", level:"Zone", old:12, neu:12.9, override:"true", by:"P. Nair" };
+  document.getElementById("f_node").value = vals.node;
+  document.getElementById("f_old").value = vals.old;
+  document.getElementById("f_new").value = vals.neu;
+  document.getElementById("f_by").value = vals.by;
+  document.querySelectorAll("#f_level .chip").forEach(function(c){ c.classList.toggle("sel", c.dataset.val === vals.level); });
+  document.querySelectorAll("#f_override button").forEach(function(b){ b.classList.toggle("sel", b.dataset.val === vals.override); });
+}
+document.querySelectorAll("[data-preset]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    applyPreset(btn.dataset.preset);
+    submitClassify();
+  });
+});
+function submitClassify(){
+  var fields = readForm();
+  var result = classify(fields);
+  var id = "TCR-" + (nextIdNum++);
+  var record = {
+    id: id, node_name: fields.node_name, node_level: fields.node_level,
+    old_target: fields.old_target, new_target: fields.new_target,
+    is_manual_override: fields.is_manual_override, threshold_breach: result.threshold_breach,
+    status: result.status, submitted_by: fields.submitted_by, submitted_at: new Date().toISOString(),
+    decided_at: null, dwell_seconds: null, low_scrutiny: false, notes: fields.notes
+  };
+  records.push(record);
+  sessionSubmissions.push(record);
+  var resEl = document.getElementById("classifyResult");
+  resEl.style.display = "block";
+  resEl.innerHTML = '<strong>'+id+'</strong> classified as <span class="badge '+statusBadgeClass(result.status)+'">'+result.status+'</span> ('+fmtPct(result.delta_pct)+')<div class="cr-why">Why: '+result.why+'</div>';
+  showToast(id + " submitted: " + result.status);
+  renderSessionStrip();
+  renderAll();
+}
+document.getElementById("classifySubmit").addEventListener("click", submitClassify);
+
+/* ---------------- Settings toasts ---------------- */
+document.querySelectorAll("[data-toast]").forEach(function(btn){
+  btn.addEventListener("click", function(){ showToast(btn.dataset.toast); });
+});
+document.getElementById("copyKeyBtn").addEventListener("click", function(){ showToast("API key copied to clipboard."); });
+document.getElementById("regenKeyBtn").addEventListener("click", function(){ showToast("Staging API key regenerated."); });
+
+/* ---------------- Architecture flow toggle ---------------- */
+document.getElementById("flowToggleBar").addEventListener("click", function(e){
+  var btn = e.target.closest("button");
+  if (!btn) return;
+  this.querySelectorAll("button").forEach(function(b){ b.classList.remove("sel"); });
+  btn.classList.add("sel");
+  var flow = btn.dataset.flow;
+  document.querySelectorAll("#archDiagramFrame .flow-group").forEach(function(g){
+    g.classList.toggle("edge-dim", flow !== "all" && g.dataset.flow !== flow);
+  });
+});
+
+/* ---------------- Init ---------------- */
+renderAll();
+renderStepTracker();
+renderSessionStrip();
+
+})();
+</script>
+</body>
+</html>
